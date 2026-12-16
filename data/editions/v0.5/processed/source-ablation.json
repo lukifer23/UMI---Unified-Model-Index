@@ -1,4 +1,16 @@
 {
+  "cannot_ablate": [
+    {
+      "component": "access_economics",
+      "reason": "single-origin component; dropping weirdml empties Access Economics",
+      "source_organization": "weirdml"
+    },
+    {
+      "component": "operational_efficiency",
+      "reason": "single-origin component; dropping datacurve empties Operational Efficiency",
+      "source_organization": "datacurve"
+    }
+  ],
   "edition_id": "umi-public-v0.5",
   "family_ablations": [
     {
@@ -105,6 +117,324 @@
         "gpt-5.6-sol-max": 0,
         "kimi-k3-max": 0
       }
+    }
+  ],
+  "headline_unchanged": true,
+  "limitations": [
+    "Family and source-organization ablations are diagnostic and do not change umi_public.",
+    "Only Capability series are dropped.",
+    "Operational Efficiency and Access Economics are single-origin and cannot be removed without emptying a required headline component.",
+    "Empty Capability domains are dropped and remaining domain weights are renormalized.",
+    "The remaining series after a drop are not a valid headline common core."
+  ],
+  "method": "capability_family_and_source_organization_ablation",
+  "score_ranges": {
+    "claude-fable-5-max": {
+      "high": 58.26848985112071,
+      "low": 54.238358085384355
+    },
+    "claude-opus-5-max": {
+      "high": 58.35421068609356,
+      "low": 56.263202440521695
+    },
+    "gemini-3.6-flash-high": {
+      "high": 60.3871434807913,
+      "low": 51.91510626867227
+    },
+    "glm-5.2-max": {
+      "high": 59.342856589170125,
+      "low": 49.009728121466715
+    },
+    "gpt-5.4-2026-03-05-xhigh": {
+      "high": 63.20231659472053,
+      "low": 53.69438144464395
+    },
+    "gpt-5.6-sol-max": {
+      "high": 68.94615785384137,
+      "low": 66.66841582759221
+    },
+    "kimi-k3-max": {
+      "high": 63.510441858599414,
+      "low": 59.494675981352174
+    }
+  },
+  "source_ablations": [
+    {
+      "dropped_organization": "artificial-analysis",
+      "dropped_series": [
+        "epoch-scicode",
+        "epoch-critpt"
+      ],
+      "emptied_domains": [],
+      "models": [
+        {
+          "diagnostic_public": 67.98833609410116,
+          "entity_id": "gpt-5.6-sol-max",
+          "rank": 1
+        },
+        {
+          "diagnostic_public": 60.19663384963101,
+          "entity_id": "kimi-k3-max",
+          "rank": 2
+        },
+        {
+          "diagnostic_public": 57.941349984887104,
+          "entity_id": "claude-opus-5-max",
+          "rank": 3
+        },
+        {
+          "diagnostic_public": 54.68355029554175,
+          "entity_id": "claude-fable-5-max",
+          "rank": 4
+        },
+        {
+          "diagnostic_public": 53.69438144464395,
+          "entity_id": "gpt-5.4-2026-03-05-xhigh",
+          "rank": 5
+        },
+        {
+          "diagnostic_public": 51.91510626867227,
+          "entity_id": "gemini-3.6-flash-high",
+          "rank": 6
+        },
+        {
+          "diagnostic_public": 50.09045247518183,
+          "entity_id": "glm-5.2-max",
+          "rank": 7
+        }
+      ],
+      "order": [
+        "gpt-5.6-sol-max",
+        "kimi-k3-max",
+        "claude-opus-5-max",
+        "claude-fable-5-max",
+        "gpt-5.4-2026-03-05-xhigh",
+        "gemini-3.6-flash-high",
+        "glm-5.2-max"
+      ],
+      "rank_changes": {
+        "claude-fable-5-max": -1,
+        "claude-opus-5-max": 0,
+        "gemini-3.6-flash-high": 0,
+        "glm-5.2-max": 0,
+        "gpt-5.4-2026-03-05-xhigh": 1,
+        "gpt-5.6-sol-max": 0,
+        "kimi-k3-max": 0
+      },
+      "remaining_capability_domains": [
+        "agentic_and_tool_mediated_work",
+        "general_reasoning_and_knowledge",
+        "mathematics_and_science",
+        "software_engineering"
+      ]
+    },
+    {
+      "dropped_organization": "datacurve",
+      "dropped_series": [
+        "deepswe-v1.1-pass1"
+      ],
+      "emptied_domains": [],
+      "models": [
+        {
+          "diagnostic_public": 68.94615785384137,
+          "entity_id": "gpt-5.6-sol-max",
+          "rank": 1
+        },
+        {
+          "diagnostic_public": 63.510441858599414,
+          "entity_id": "kimi-k3-max",
+          "rank": 2
+        },
+        {
+          "diagnostic_public": 63.20231659472053,
+          "entity_id": "gpt-5.4-2026-03-05-xhigh",
+          "rank": 3
+        },
+        {
+          "diagnostic_public": 60.3871434807913,
+          "entity_id": "gemini-3.6-flash-high",
+          "rank": 4
+        },
+        {
+          "diagnostic_public": 59.342856589170125,
+          "entity_id": "glm-5.2-max",
+          "rank": 5
+        },
+        {
+          "diagnostic_public": 58.35421068609356,
+          "entity_id": "claude-opus-5-max",
+          "rank": 6
+        },
+        {
+          "diagnostic_public": 58.26848985112071,
+          "entity_id": "claude-fable-5-max",
+          "rank": 7
+        }
+      ],
+      "order": [
+        "gpt-5.6-sol-max",
+        "kimi-k3-max",
+        "gpt-5.4-2026-03-05-xhigh",
+        "gemini-3.6-flash-high",
+        "glm-5.2-max",
+        "claude-opus-5-max",
+        "claude-fable-5-max"
+      ],
+      "rank_changes": {
+        "claude-fable-5-max": 2,
+        "claude-opus-5-max": 3,
+        "gemini-3.6-flash-high": -2,
+        "glm-5.2-max": -2,
+        "gpt-5.4-2026-03-05-xhigh": -1,
+        "gpt-5.6-sol-max": 0,
+        "kimi-k3-max": 0
+      },
+      "remaining_capability_domains": [
+        "agentic_and_tool_mediated_work",
+        "general_reasoning_and_knowledge",
+        "mathematics_and_science",
+        "software_engineering"
+      ]
+    },
+    {
+      "dropped_organization": "epoch",
+      "dropped_series": [
+        "epoch-chess-puzzles",
+        "epoch-gpqa",
+        "epoch-otis-aime"
+      ],
+      "emptied_domains": [
+        "general_reasoning_and_knowledge"
+      ],
+      "models": [
+        {
+          "diagnostic_public": 66.66841582759221,
+          "entity_id": "gpt-5.6-sol-max",
+          "rank": 1
+        },
+        {
+          "diagnostic_public": 60.63751296563101,
+          "entity_id": "kimi-k3-max",
+          "rank": 2
+        },
+        {
+          "diagnostic_public": 56.93844039189016,
+          "entity_id": "claude-opus-5-max",
+          "rank": 3
+        },
+        {
+          "diagnostic_public": 56.33549215722067,
+          "entity_id": "claude-fable-5-max",
+          "rank": 4
+        },
+        {
+          "diagnostic_public": 55.93525911673966,
+          "entity_id": "gpt-5.4-2026-03-05-xhigh",
+          "rank": 5
+        },
+        {
+          "diagnostic_public": 55.21830088429666,
+          "entity_id": "glm-5.2-max",
+          "rank": 6
+        },
+        {
+          "diagnostic_public": 51.9851585996522,
+          "entity_id": "gemini-3.6-flash-high",
+          "rank": 7
+        }
+      ],
+      "order": [
+        "gpt-5.6-sol-max",
+        "kimi-k3-max",
+        "claude-opus-5-max",
+        "claude-fable-5-max",
+        "gpt-5.4-2026-03-05-xhigh",
+        "glm-5.2-max",
+        "gemini-3.6-flash-high"
+      ],
+      "rank_changes": {
+        "claude-fable-5-max": -1,
+        "claude-opus-5-max": 0,
+        "gemini-3.6-flash-high": 1,
+        "glm-5.2-max": -1,
+        "gpt-5.4-2026-03-05-xhigh": 1,
+        "gpt-5.6-sol-max": 0,
+        "kimi-k3-max": 0
+      },
+      "remaining_capability_domains": [
+        "agentic_and_tool_mediated_work",
+        "mathematics_and_science",
+        "software_engineering"
+      ]
+    },
+    {
+      "dropped_organization": "weirdml",
+      "dropped_series": [
+        "epoch-weirdml"
+      ],
+      "emptied_domains": [
+        "agentic_and_tool_mediated_work"
+      ],
+      "models": [
+        {
+          "diagnostic_public": 66.78496364553123,
+          "entity_id": "gpt-5.6-sol-max",
+          "rank": 1
+        },
+        {
+          "diagnostic_public": 59.494675981352174,
+          "entity_id": "kimi-k3-max",
+          "rank": 2
+        },
+        {
+          "diagnostic_public": 56.263202440521695,
+          "entity_id": "claude-opus-5-max",
+          "rank": 3
+        },
+        {
+          "diagnostic_public": 54.60590305603828,
+          "entity_id": "gpt-5.4-2026-03-05-xhigh",
+          "rank": 4
+        },
+        {
+          "diagnostic_public": 54.309626448423856,
+          "entity_id": "gemini-3.6-flash-high",
+          "rank": 5
+        },
+        {
+          "diagnostic_public": 54.238358085384355,
+          "entity_id": "claude-fable-5-max",
+          "rank": 6
+        },
+        {
+          "diagnostic_public": 49.009728121466715,
+          "entity_id": "glm-5.2-max",
+          "rank": 7
+        }
+      ],
+      "order": [
+        "gpt-5.6-sol-max",
+        "kimi-k3-max",
+        "claude-opus-5-max",
+        "gpt-5.4-2026-03-05-xhigh",
+        "gemini-3.6-flash-high",
+        "claude-fable-5-max",
+        "glm-5.2-max"
+      ],
+      "rank_changes": {
+        "claude-fable-5-max": 1,
+        "claude-opus-5-max": 0,
+        "gemini-3.6-flash-high": -1,
+        "glm-5.2-max": 0,
+        "gpt-5.4-2026-03-05-xhigh": 0,
+        "gpt-5.6-sol-max": 0,
+        "kimi-k3-max": 0
+      },
+      "remaining_capability_domains": [
+        "general_reasoning_and_knowledge",
+        "mathematics_and_science",
+        "software_engineering"
+      ]
     }
   ],
   "status": "diagnostic"

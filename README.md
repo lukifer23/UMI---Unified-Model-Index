@@ -2,7 +2,7 @@
 
 UMI is an auditable Python library and CLI for comparing exact model configurations across
 Capability, Efficiency, Economics, Overall, and experimental Value. The current package is
-**0.5.0**. UMI Public v0.5 is a **`provisional_public_score`**, not a certified governed
+**0.5.0**. UMI Public v0.5 is a **`provisional_public_score`**, not a certified index or
 headline. v0.4 is a frozen `experimental_point_score` for the five Max pilots. The v0.3.15
 legacy edition still does **not** publish `headline_overall`.
 
@@ -11,32 +11,36 @@ v0.5 scores only a checksum-bound `PublicScoringBundle`. It does **not** meet th
 cap (Access is 100% WeirdML; Operational Efficiency is 100% DataCurve), does not fill the
 precommitted six-domain Capability construct, and does not have success-adjusted resources.
 Named candidates that miss a required series get diagnostic certificates, not imputed scores.
-Rebuild offline with no API keys:
+
+Before running the commands below, follow [Install and verify](#install-and-verify).
+These commands rebuild derived scores, audits, and reports from frozen public evidence;
+they do not rerun the upstream benchmarks or perform new model evaluations. After
+installation, the rebuild is offline and requires no API keys:
 
 ```bash
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 validate
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 score
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 --bundle-dir data/sources/v0.3 score
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 audit
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 report
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 dashboard
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 certificate
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 candidates
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 freeze
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 blockers
 PYTHONPATH=. uv run --no-sync python -m scripts.build_v04_public --check
 PYTHONPATH=. uv run --no-sync python -m scripts.build_v05_public --check
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 uncertainty
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 ablation
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 stability
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 bundle
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 validate
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 source-audit
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 rootcausebench-review
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 dashboard
 ```
 
-v0.4 frozen experimental point scores (immutable; ranks are point order only):
-
-| Point order | Configuration | Capability | Operational Efficiency | Access Economics | UMI Public |
-|---:|---|---:|---:|---:|---:|
-| 1 | GPT-5.6 Sol Max | 91.94 | 49.66 | 16.40 | **66.27** |
-| 2 | Kimi K3 Max | 88.84 | 27.80 | 19.40 | **59.69** |
-| 3 | Claude Opus 5 Max | 90.73 | 19.26 | 3.97 | **55.51** |
-| 4 | Claude Fable 5 Max | 88.71 | 21.99 | 0.71 | **54.43** |
-| 5 | GLM-5.2 Max | 67.89 | 23.22 | 55.31 | **54.20** |
-
-v0.5 provisional experimental profile (new log/IQR scale; **not certified**; not strict ranks):
+v0.5 provisional partial scores (edition-specific log/IQR scale; not certified or strict ranks):
 
 | Point order | Configuration | UMI Public |
 |---:|---|---:|
@@ -53,12 +57,25 @@ remain `insufficient_common_support`: they miss required WeirdML series and have
 `umi_public`.
 
 Open [public-dashboard.html](data/editions/v0.5/processed/public-dashboard.html) for the
-governed views: rank-order UMI Public bars, stacked weighted contributions, grouped
-unweighted components, and the Capability series heatmap. Plot-ready tables are
+provisional views: common-core partial bars, weighted contributions, component scores, Capability
+series, configured hierarchy coverage, and headline gate progress. The companion
+[publication audit](docs/editions/v0.5/AUDIT_REPORT.md) explains what is publishable, what is
+blocked, and why. Plot-ready tables are
 [public-ranking.csv](data/editions/v0.5/processed/public-ranking.csv) and
 [public-series.csv](data/editions/v0.5/processed/public-series.csv). The v0.4 dashboard
 remains the frozen experimental point-score surface. Methods and weights are in
 [PILOT_REPORT.md](PILOT_REPORT.md).
+
+v0.6 verifies the public-source path for a future five-model Overall release at the fixed
+2026-08-19 UTC evidence boundary. Its [source audit](docs/editions/v0.6/SOURCE_AUDIT.md) and
+[dashboard](data/editions/v0.6/processed/public-source-audit-dashboard.html) show real artifact
+checksums, rights, gate progress, and model coverage. It does **not** publish a score: only the
+Epoch archive and a separately quarantined RootCauseBench v3 final-trial ledger are redistributable
+as full artifacts, while DeepSWE and Artificial Analysis remain facts-and-citations. The
+[RootCauseBench review](docs/sources/ROOTCAUSEBENCH_V3.md) validates 2,808 final trials across 26
+routes and shows diagnostic plots, but its unrecorded effort, deployment, billing, and retry history
+bar it from coverage or scoring. No all-five provider-billing ledger or redistributable
+request-level residuals is admitted, so every v0.6 Overall headline is correctly withheld.
 
 Those numbers come from ten frozen Epoch-archive series that cover all five exact `_max`
 identities with 8+ anchors: chess, DeepSWE Pass@1, SciCode, WeirdML, GPQA, OTIS Mock AIME,
@@ -73,7 +90,8 @@ The pilot cohort is Claude Opus 5 Max, Claude Fable 5 Max, GPT-5.6 Sol Max, Kimi
 GLM-5.2 Max. Its frozen sources are Artificial Analysis public facts, Epoch ECI and Benchmarking Hub
 data, AA Terminal-Bench v2.1, AA-Omniscience, AA-LCR, τ³-Banking, GDPval-AA v2, and
 CursorBench 3.2 facts, LM Arena Agent and text/style-control rows, and
-DeepSWE v1.1 facts. Every source row is accepted only through an exact model-and-effort crosswalk.
+DeepSWE v1.1 facts, plus the quarantined RootCauseBench v3 final-trial ledger. Every source row is
+accepted only through an exact model-and-effort crosswalk.
 
 ## Install and verify
 

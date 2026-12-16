@@ -1,4 +1,4 @@
-"""UMI Public v0.4 scoring from frozen public artifacts."""
+"""UMI Public scoring from frozen public artifacts."""
 
 from __future__ import annotations
 
@@ -34,6 +34,8 @@ def entity_map_from_identities(
     edition: str,
 ) -> dict[str, str]:
     return entity_map_from_crosswalk(identities, edition=edition)
+
+
 INCOMPLETE_COST = {"claude-fable-5_max"}
 HIGH_EFFORT_SUFFIXES = ("_max", "_xhigh", "_high", "_promax")
 LOGIT_EPS = 1e-3
@@ -486,6 +488,7 @@ def score_public_bundle(
         }
 
     models: list[dict[str, Any]] = []
+    publication_scope = "governed_partial"
     for identity in identities:
         cap_parts: dict[str, float] = {}
         capability_series: dict[str, dict[str, float]] = {}
@@ -583,7 +586,7 @@ def score_public_bundle(
             ],
         }
     )
-    return {
+    result = {
         "edition_id": edition.edition_id,
         "formula_version": edition.formula_version,
         "normalization_version": edition.normalization_version,
@@ -605,6 +608,15 @@ def score_public_bundle(
             for panel in _panels
         },
     }
+    if edition_name == "v0.5":
+        result.update(
+            {
+                "publication_scope": publication_scope,
+                "headline_eligible": False,
+                "headline_overall": None,
+            }
+        )
+    return result
 
 
 def score_public_edition(
@@ -680,7 +692,9 @@ def write_public_artifacts(
         from umi.public_bundle import load_public_scoring_bundle, write_public_scoring_bundle
         from umi.public_candidates import write_candidate_audits
         from umi.public_certificate import build_public_certificate
+        from umi.public_freeze import write_evidence_freeze
         from umi.public_governance import write_governance_artifacts
+        from umi.public_stability import write_rank_stability_artifacts
         from umi.public_uncertainty import quantify_public_uncertainty
         from umi.public_validate import validate_public_scores
 
@@ -697,6 +711,9 @@ def write_public_artifacts(
         )
         (destination / "uncertainty.json").write_text(
             json.dumps(uncertainty, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        stability_pack = write_rank_stability_artifacts(
+            destination, payload, uncertainty, edition_name=edition_name
         )
         certificate = build_public_certificate(payload, validation, uncertainty)
         (destination / "public-index-certificate.json").write_text(
@@ -717,14 +734,26 @@ def write_public_artifacts(
             edition_name=edition_name,
         )
         candidate_audits = write_candidate_audits(destination)
+        evidence_freeze = write_evidence_freeze(payload, destination, edition_name=edition_name)
         governance = write_governance_artifacts(destination, edition_name=edition_name)
+        from umi.public_audit import write_public_audit_report
+
+        publication_audit = write_public_audit_report(
+            destination,
+            payload=payload,
+            edition_name=edition_name,
+        )
         payload = {
             **payload,
             "validation": validation,
             "uncertainty": uncertainty,
             "certificate": certificate,
             "candidate_audits": candidate_audits,
+            "evidence_freeze": evidence_freeze,
             "governance": governance,
+            "publication_audit": publication_audit,
+            "source_ablation": stability_pack["source_ablation"],
+            "rank_stability": stability_pack["rank_stability"],
         }
     else:
         _write_core_score_files(destination, payload)

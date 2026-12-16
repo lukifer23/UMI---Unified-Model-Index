@@ -1,14 +1,14 @@
 # IMPLEMENTATION_REPORT_V05
 
-## 1–4. Git identity
+## 1–4. Git identity at pre-merge handoff
 
 | Item | Value |
 |---|---|
 | Starting commit (feat tip) | `4af92006c1ec8263d693d7b03bca5c345b582729` |
 | Reviewed spec baseline | `9712b35f2c3fe162110c4c29e25101f2fe3a58f8` |
-| `origin/main` at start | `f4cc49b5ef3e79f60d15cbc302596c97eed078a2` |
+| `origin/main` at branch start | `f4cc49b5ef3e79f60d15cbc302596c97eed078a2` |
 | Branch | `feat/umi-v05-governed-public-2` |
-| Ending commit | `1e5dc2d1352c3638c32df4973f8b1a855cda4cea` |
+| Ending feature commit at handoff | `1e5dc2d1352c3638c32df4973f8b1a855cda4cea` |
 
 Commits unique to this replacement branch:
 
@@ -119,3 +119,11 @@ No paid requests. No API keys.
 ## 40. Reproduction
 
 See `docs/editions/v0.5/REPRODUCIBILITY.md`.
+
+## 41. Merge reconciliation
+
+The prior governed v0.5 results from `origin/main` are retained at
+`data/editions/v0.5/historical/governed-main/` with their policy and per-file SHA-256 manifest.
+The v0.6 source audit points only to that immutable historical audit and blocker snapshot. The
+current v0.5 bundle, score freeze, audit, certificate, and dashboard remain provisional and use
+the edition-specific log/IQR scale; they do not reproduce the historical governed values.

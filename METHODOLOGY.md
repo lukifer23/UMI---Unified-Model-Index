@@ -1,7 +1,7 @@
 # UMI methodology
 
 This document is the authority for UMI scoring behavior. Configuration files contain the
-current policy values; code must not contradict this document. Three editions are in force:
+current policy values; code must not contradict this document. Four editions are in force:
 
 - **v0.3.15 legacy** (`umi-public-v0.3-legacy`, formula `umi-methodology-v0.3.15`,
   normalization `umi-normalization-v0.3.4`) remains the multi-source reviewed-fact pilot. It does
@@ -35,10 +35,39 @@ The current declared exclusion is `Qwen3-235B-A22B-Thinking-2507` on WeirdML, wh
 source row IDs with different accuracy and cost. v0.5 does not publish strict ranks: live
 scores carry `point_order` only until interval ranks are attached. Production scoring accepts
 only a `PublicScoringBundle`.
+- **v0.6 Strict Public-Source Audit** (`umi-public-v0.6`,
+  `release_class: strict_public_source_audit`) fixes the public evidence boundary at 2026-08-19
+  UTC for the five exact pilot configurations. It verifies source artifact checksums, rights, and
+  admission requirements, but publishes no UMI score or headline Overall.
 
 All governed floating-point totals and weighted means use `math.fsum` so identical ordered inputs
 produce identical serialized results and fingerprints across supported Python versions; this is
 numerical canonicalization, not a change to weights or score semantics.
+
+### Publication terminology
+
+The v0.5 `umi_public` values are **provisional partial scores**, not certified or headline
+Overall UMI scores. The machine-readable audit scope is `governed_partial`; this describes the
+partial evidence scope and is not a certification or release-status claim. `headline_overall`
+remains null until the independent Overall eligibility gates pass. The dashboard and audit report
+must keep this distinction visible. `headline_overall` and a publishable Overall rank are reserved
+for results whose Capability, Efficiency, Economics, coverage, breadth, date, readiness, and
+confidence rules all pass.
+
+### UMI Public v0.6 strict public-source audit
+
+v0.6 is not a formula change, a score release, or a relaxation of the v0.5 eligibility boundary.
+It verifies the raw-artifact checksum, license, attribution, redistribution scope, and source
+readiness of each candidate source before it can enter a future score. The audit reports existing
+gates, source requirements, and explicit failures, but serializes `headline_eligible: false` and
+`headline_overall: null` for every pilot.
+
+The audit does not convert a reviewed fact extract, tariff, calculated task cost, source-reported
+benchmark cost, or mutable leaderboard into provider-billed Economics. It also does not treat a
+checksum-verified aggregate as a substitute for redistributable attempt-level residuals, exact
+deployment bindings, or a compatible 8-plus-anchor cohort. A later scoring edition may supersede
+this abstention only with evidence that independently clears the existing gates; its audit
+fingerprint excludes dynamic timestamps.
 
 ## UMI Public v0.4
 
@@ -158,6 +187,12 @@ timestamps are excluded.
 v0.5 does not change the v0.4 formula, domain weights, transforms, or common-core series. It
 governs that edition.
 
+The governed common-core values retain the historical `umi_public` field for compatibility, but
+their publication scope is `governed_partial`. They must not be described as a universal Overall
+score, provider-billed Economics, or headline leaderboard rank. `public-audit-report.json` and
+`docs/editions/v0.5/AUDIT_REPORT.md` are the release-governance companion artifacts; they bind the
+current target cohort to the existing v0.3 gate and coverage results without rescoring.
+
 ### Hardening
 
 v0.4 processed artifacts are frozen by SHA-256 in `tests/test_v04_legacy_freeze.py`. Rerunning
@@ -193,7 +228,10 @@ do not receive `umi_public` numbers. Missing a required series is
 `insufficient_common_support`. Changing the Access high-effort suffix filter to admit an
 unsuffixed WeirdML cost would rescore every published Access point and break v0.4
 reproduction; that filter stays. `umi edition --edition v0.5 candidates` writes diagnostic
-certificates only.
+certificates only. Four `_max` near-misses are audited with the same gate and stay
+unpublished. `umi edition --edition v0.5 freeze` binds the seven accepted scores, the
+bundle `evidence_fingerprint`, the scored-data fingerprint, and those unpublished
+audits. The freeze has no timestamps and does not invent `umi_public`.
 
 ### Evidence blockers
 
@@ -208,9 +246,33 @@ not lower gates.
 Primary intervals are a 2,048-draw Monte Carlo that perturbs series with a published stderr or
 95% CI half-width, using the headline's frozen panel statistics. SciCode, CritPt, DeepSWE
 tokens/steps, and WeirdML cost stay at their point values, so intervals are labeled
-`partial_source_interval`. Rank ranges come from the same draws. Family ablation drops one
-multi-family series at a time and renormalizes only that domain; those orders are diagnostic,
-not the headline. This is not an attempt-level hierarchical bootstrap.
+`partial_source_interval`. Rank ranges and pairwise difference intervals come from the same
+draws. Series that share a `correlation_group` and both have published intervals reuse one
+residual. The seed is the first 16 hex characters of `scored_data_fingerprint`. Component
+intervals are stored beside the overall interval; Operational Efficiency and Access stay at
+their point values because those series have no published interval. This is not an
+attempt-level hierarchical bootstrap.
+
+### Source ablation
+
+Family ablation drops one `ablate: true` Capability series and renormalizes only that domain.
+Source-organization ablation drops every Capability series from one `source_organization`. If
+that empties a Capability domain, the remaining domain weights are renormalized. Operational
+Efficiency (DataCurve) and Access Economics (WeirdML) are single-origin and are listed under
+`cannot_ablate`; dropping them would empty a required headline component. Ablation orders and
+score ranges are diagnostic. They do not change `umi_public` and the remaining series after a
+drop are not a valid headline common core.
+
+### Rank stability
+
+`rank-stability.json` reports three diagnostic rank ranges beside the published rank: the
+partial-interval Monte Carlo range, the family and source-organization ablation ranges, and
+the named weight-hypothesis range. A model is `interval_stable` only when the Monte Carlo
+rank range is a single rank that equals the published rank. `diagnostically_stable` requires
+that same unique rank under family ablation, source ablation, and weight hypotheses.
+Overlapping partial intervals remain `indistinguishable_from` on the certificate. `umi edition
+--edition v0.5 uncertainty|ablation|stability` writes these artifacts. They do not rescore
+the headline.
 
 ### Weight sensitivity
 
@@ -967,6 +1029,24 @@ completion tokens. The 350-request contract therefore has a maximum price-table 
 produces immutable raw responses and generation metadata, exact deployment verification, complete
 per-attempt telemetry, and admissible billing records, the cohort remains non-scoring and changes no
 Capability, Efficiency, Economics, coverage, confidence, or headline gate.
+
+### RootCauseBench v3 diagnostic review
+
+On 2026-08-19, UMI froze the Apache-2.0 RootCauseBench v3 committed final-trial ledger at upstream
+commit `0c3c476e4627978dc54b5c047fd488d40561b4e5`, including its results, configuration, README,
+and license. The ledger contains 2,808 final trials: 36 scenarios, three final trials per route,
+and 26 OpenRouter routes. It includes all five pilot route labels under the same `terminus-2`
+agent and 1,800-second timeout. The offline review preserves every final row and derives
+source-reported outcome and success-adjusted resource diagnostics per route.
+
+This source changes no scoring formula, coverage, confidence, or eligibility gate. Its frozen
+configuration does not state an effective inference effort, immutable provider snapshot, endpoint,
+service tier, or run-level fallback outcome, so it cannot be crosswalked to any canonical Max
+pilot. Its `CostUSD` column is router-reported source cost, not a provider billing record reconciled
+to an authenticated account. Finally, the published retry policy re-runs infrastructure timeouts,
+but the committed final-trial ledger does not retain immutable request/response or retry-history
+residuals. Therefore the source is `diagnostic_only`: it cannot enter Capability, Efficiency,
+Economics, any coverage denominator, an uncertainty calculation, or an UMI headline.
 
 ## Economics
 

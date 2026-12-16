@@ -1,19 +1,40 @@
 # UMI pilot report
 
+## UMI Public v0.6 strict public-source audit
+
+Edition `umi-public-v0.6` fixes the evidence boundary at **2026-08-19 UTC** for the five exact
+pilot configurations. It is a source audit, not a score release. Rebuild offline with:
+
+```bash
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 validate
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 source-audit
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 dashboard
+```
+
+The audit verifies evidence provenance, rights, and readiness; it publishes no UMI score or
+headline Overall. Historical governed v0.5 results are retained in a separate checksummed
+archive and used only as the audit's historical baseline. The current v0.5 release remains
+provisional.
+
 ## UMI Public v0.5 provisional
 
 **Not a certified headline.** Edition `umi-public-v0.5`, formula `umi-methodology-v0.5.0`,
 `release_class: provisional_public_score`. The five Max pilots keep a frozen v0.4
 experimental point-score edition. v0.5 uses a new log/IQR scale, so its experimental
 profile numbers are **not** the v0.4 goldens. Two additional complete high-effort systems
-are scored as themselves, not as Max. Rebuild:
+are scored as themselves, not as Max. v0.5 uses an edition-specific log/IQR scale and does not
+reproduce v0.4 point values. Rebuild:
 
 ```bash
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 validate
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 score
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 audit
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 candidates
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 freeze
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 blockers
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 uncertainty
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 ablation
+PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 stability
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 bundle
 ```
 
@@ -27,13 +48,24 @@ PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 bundle
 | 6 | Gemini 3.6 Flash | high | 55.40 |
 | 7 | GLM-5.2 Max | max | 54.19 |
 
-Intervals are `partial_source_interval`: published stderr / CI half-width on chess, GPQA,
+These values are not headline Overall UMI scores. `headline_overall` remains null because the
+current pilot fails the configured Efficiency and Economics gates. Intervals are
+`partial_source_interval`: published stderr / CI half-width on chess, GPQA,
 OTIS, DeepSWE Pass@1, and WeirdML accuracy. SciCode, CritPt, DeepSWE tokens/steps, and
-WeirdML cost stay at their point values. These are not certified ranks. Places 2–7 overlap.
+WeirdML cost stay at their point values. These provisional point orders are not certified ranks.
+Sol and Kimi are interval-stable and
+diagnostically stable (they stay ranks 1 and 2 under family ablation, Capability
+source-organization ablation, and named weight hypotheses). Places 3–7 overlap.
+Family and source-organization ablation and named weight hypotheses are diagnostic; they do
+not change `umi_public`. Operational Efficiency and Access cannot be source-ablated without
+emptying a required component.
 
-Charts: [v0.5 dashboard](data/editions/v0.5/processed/public-dashboard.html). Validation:
+Charts: [v0.5 dashboard](data/editions/v0.5/processed/public-dashboard.html). Publication audit:
+[AUDIT_REPORT.md](docs/editions/v0.5/AUDIT_REPORT.md). Validation:
 [validation.json](data/editions/v0.5/processed/validation.json). Uncertainty:
-[uncertainty.json](data/editions/v0.5/processed/uncertainty.json). Certificate:
+[uncertainty.json](data/editions/v0.5/processed/uncertainty.json). Source ablation:
+[source-ablation.json](data/editions/v0.5/processed/source-ablation.json). Rank stability:
+[rank-stability.json](data/editions/v0.5/processed/rank-stability.json). Certificate:
 [public-index-certificate.json](data/editions/v0.5/processed/public-index-certificate.json).
 The certificate binds those scores to the Epoch zip SHA-256 and marks overlapping intervals
 as indistinguishable.
@@ -44,7 +76,10 @@ scored. v0.4 artifacts remain frozen.
 Grok 4.5 High and Gemini 3.1 Pro Preview were audited against the same ten-series gate.
 Neither is headline-eligible. Diagnostic certificates are
 [candidate-audits.json](data/editions/v0.5/processed/candidate-audits.json).
-`umi_public` is null on both. The precise evidence blocker report is
+`umi_public` is null on both. Four `_max` near-misses (Terra, Luna, Sonnet 5, Opus 4.8)
+are audited the same way and stay unpublished. The expanded seven-model evidence freeze is
+[evidence-freeze.json](data/editions/v0.5/processed/evidence-freeze.json).
+The precise evidence blocker report is
 [BLOCKER_REPORT.md](docs/editions/v0.5/BLOCKER_REPORT.md) and
 [blocker-report.json](data/editions/v0.5/processed/blocker-report.json).
 
@@ -58,9 +93,9 @@ Neither is headline-eligible. Diagnostic certificates are
 **Historical experimental point-score edition.** It proved five exact Max identities can
 share one complete common core and yield deterministic `umi_public` numbers. It does not
 prove rank stability, independent zip validation, or coverage beyond those five systems.
-v0.5 is the governed public index. Edition `umi-public-v0.4`, formula
-`umi-methodology-v0.4.0`, normalization `umi-normalization-v0.4.0`. Publication state
-`published`. Fingerprint `e266af13b966cf79cfc5086513ec35f60cf2194f896f41f4b332f60ac9788e6d`.
+v0.5 remains provisional. Edition `umi-public-v0.4`, formula
+`umi-methodology-v0.4.0`, normalization `umi-normalization-v0.4.0`. Fingerprint
+`e266af13b966cf79cfc5086513ec35f60cf2194f896f41f4b332f60ac9788e6d`.
 Authority: [METHODOLOGY.md](METHODOLOGY.md). Rebuild offline, no API keys:
 
 ```bash

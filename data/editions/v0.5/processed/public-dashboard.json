@@ -24,6 +24,18 @@
       "note": "0-100 robust-z scores from the frozen common-core extracts.",
       "title": "Capability series scores",
       "type": "heatmap"
+    },
+    {
+      "id": "coverage_heatmap",
+      "note": "Coverage is measured against the complete configured hierarchy; missing evidence is not zero-filled.",
+      "title": "Configured hierarchy coverage",
+      "type": "heatmap"
+    },
+    {
+      "id": "gate_progress",
+      "note": "Observed coverage is compared with the configured publication threshold.",
+      "title": "Headline gate progress",
+      "type": "grouped_bar"
     }
   ],
   "comparison_profile_id": "umi-public-v0.5/frozen-epoch-common-core",
@@ -35,14 +47,425 @@
     "text": "umi_public = 0.55 x Capability + 0.25 x Operational Efficiency + 0.20 x Access Economics"
   },
   "formula_version": "umi-methodology-v0.5.0",
+  "headline_eligible": false,
+  "headline_overall": null,
   "limitations": [
     "Access Economics is source-reported public task cost, not provider billing.",
     "Operational Efficiency is source-reported DeepSWE means, not success-adjusted resources.",
-    "Partial source-interval ranks overlap for some models and are not a unique order.",
-    "This is not v0.3 headline_overall.",
+    "Partial source-interval ranks overlap for some models and are not a unique order. Source ablation and weight hypotheses are diagnostic rank-stability checks.",
+    "These are provisional partial scores, not headline Overall UMI; headline_overall remains null.",
     "Fable is the documented fallback composite product.",
     "DeepSWE cost is diagnostic only (Fable 432/436)."
   ],
+  "publication_audit": {
+    "blocker_count": 12,
+    "blockers": [
+      "candidate-grok-4.5-high",
+      "candidate-gemini-3.1-pro-preview",
+      "near-miss-gpt-5.6-terra-max",
+      "near-miss-gpt-5.6-luna-max",
+      "near-miss-claude-sonnet-5-max",
+      "near-miss-claude-opus-4-8-max",
+      "series-deepswe-mean-cost",
+      "construct-context-reliability",
+      "construct-language-instruction",
+      "construct-interactive-latency",
+      "construct-billed-economics",
+      "construct-hierarchical-bootstrap"
+    ],
+    "complete_audit_fingerprint": "2e8e9922f76590751058d009e29c52ba2bff9f0c14c9d5cda4e3f7234f91e0ff",
+    "edition_id": "umi-public-v0.5",
+    "evidence_counts": {
+      "capability_cells_total": 75,
+      "capability_diagnostic_measurement": 3,
+      "capability_diagnostic_reference": 1,
+      "capability_missing": 23,
+      "capability_ready_scored": 48
+    },
+    "gates": {
+      "capability": {
+        "observed": 0.64,
+        "passes": true,
+        "required": 0.6,
+        "unit": "fraction of configured cells"
+      },
+      "economics": {
+        "observed": 0.0,
+        "passes": false,
+        "required": 0.4,
+        "unit": "hierarchical workload coverage"
+      },
+      "efficiency": {
+        "observed": 0.045,
+        "passes": false,
+        "required": 0.5,
+        "unit": "hierarchical workload coverage"
+      },
+      "overall": {
+        "observed": 0.05662500000000001,
+        "passes": false,
+        "required": 0.6,
+        "unit": "headline eligibility"
+      }
+    },
+    "headline_eligible": false,
+    "headline_overall": null,
+    "models": [
+      {
+        "blockers": [
+          "capability coverage 0.083 is below the 0.600 gate",
+          "efficiency coverage 0.045 is below the 0.500 gate",
+          "economics coverage 0.000 is below the 0.400 gate",
+          "overall coverage 0.057 is below the 0.600 gate",
+          "efficiency workload coverage 0.045 is below the 0.500 gate",
+          "capability breadth 1 domains is below the 3-domain gate",
+          "headline eligibility is false"
+        ],
+        "capability_coverage": 0.0825,
+        "capability_domains_represented": 1,
+        "confidence": "low",
+        "diagnostics": [
+          "model release date is outside the configured eligibility window",
+          "not eligible for headline Overall ranking",
+          "provisional normalization cohorts: autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_agent_steps, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_input_tokens, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_output_tokens",
+          "provisional normalization cohorts: deepswe-v1.1/deepswe-v1.1-2026-08-13"
+        ],
+        "economics_coverage": 0.0,
+        "economics_workloads_represented": 0,
+        "efficiency_coverage": 0.045,
+        "efficiency_workloads_represented": 1,
+        "entity_id": "claude-fable-5-max",
+        "gates": {
+          "capability": {
+            "observed": 0.0825,
+            "passes": false,
+            "required": 0.6,
+            "unit": "fraction"
+          },
+          "capability_breadth": {
+            "observed": 1.0,
+            "passes": false,
+            "required": 3.0,
+            "unit": "domains"
+          },
+          "economics": {
+            "observed": 0.0,
+            "passes": false,
+            "required": 0.4,
+            "unit": "fraction"
+          },
+          "efficiency": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "efficiency_workload": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "overall": {
+            "observed": 0.05662500000000001,
+            "passes": false,
+            "required": 0.6,
+            "unit": "fraction"
+          }
+        },
+        "headline_eligible": false,
+        "headline_overall": null,
+        "overall_coverage": 0.05662500000000001,
+        "provisional_score": 56.282648308051385,
+        "publication_scope": "governed_partial"
+      },
+      {
+        "blockers": [
+          "efficiency coverage 0.045 is below the 0.500 gate",
+          "economics coverage 0.000 is below the 0.400 gate",
+          "overall coverage 0.561 is below the 0.600 gate",
+          "efficiency workload coverage 0.045 is below the 0.500 gate",
+          "headline eligibility is false"
+        ],
+        "capability_coverage": 1.0,
+        "capability_domains_represented": 5,
+        "confidence": "low",
+        "diagnostics": [
+          "not eligible for headline Overall ranking",
+          "provisional normalization cohorts: aa-lcr/aa-lcr-100-questions-3-repeats-gpt-5.6-luna-medium-2026-08-15, aa-omniscience/aa-omniscience-6000-single-pass-gpt-5.6-luna-medium-2026-08-15, arc-agi-2/arc-prize-verified-arc-agi-2-semi-private-pass2, critpt/aa-v4.1.1-critpt-70-test-challenges-pass1, cursorbench-3.2/cursorbench-3.2-public-leaderboard-2026-08-14, deepswe-v1.1/deepswe-v1.1-2026-08-13, gdpval-aa-v2/aa-gdpval-v2-public-leaderboard-2026-08-15, gpqa-diamond/epoch-gpqa-diamond-1.0.6-simple-evals, hle/aa-hle-v4.1-may-2025-text-2158-pass1-gpt4o-judge, scicode/aa-v4.1.1-scicode-test-288-background-pass1, tau3-banking/aa-tau3-banking-97-tasks-5-repeats-bm25-grep-2026-08-15, terminalbench-2.1/aa-terminalbench-v2-1-89-tasks-terminus-2-e2b-3-repeats-2026-08-15",
+          "provisional normalization cohorts: autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_agent_steps, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_input_tokens, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_output_tokens"
+        ],
+        "economics_coverage": 0.0,
+        "economics_workloads_represented": 0,
+        "efficiency_coverage": 0.045,
+        "efficiency_workloads_represented": 1,
+        "entity_id": "claude-opus-5-max",
+        "gates": {
+          "capability": {
+            "observed": 1.0,
+            "passes": true,
+            "required": 0.6,
+            "unit": "fraction"
+          },
+          "capability_breadth": {
+            "observed": 5.0,
+            "passes": true,
+            "required": 3.0,
+            "unit": "domains"
+          },
+          "economics": {
+            "observed": 0.0,
+            "passes": false,
+            "required": 0.4,
+            "unit": "fraction"
+          },
+          "efficiency": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "efficiency_workload": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "overall": {
+            "observed": 0.56125,
+            "passes": false,
+            "required": 0.6,
+            "unit": "fraction"
+          }
+        },
+        "headline_eligible": false,
+        "headline_overall": null,
+        "overall_coverage": 0.56125,
+        "provisional_score": 57.93300140039848,
+        "publication_scope": "governed_partial"
+      },
+      {
+        "blockers": [
+          "efficiency coverage 0.045 is below the 0.500 gate",
+          "economics coverage 0.000 is below the 0.400 gate",
+          "overall coverage 0.561 is below the 0.600 gate",
+          "efficiency workload coverage 0.045 is below the 0.500 gate",
+          "headline eligibility is false"
+        ],
+        "capability_coverage": 1.0,
+        "capability_domains_represented": 5,
+        "confidence": "low",
+        "diagnostics": [
+          "not eligible for headline Overall ranking",
+          "provisional normalization cohorts: aa-lcr/aa-lcr-100-questions-3-repeats-gpt-5.6-luna-medium-2026-08-15, aa-omniscience/aa-omniscience-6000-single-pass-gpt-5.6-luna-medium-2026-08-15, arc-agi-2/arc-prize-verified-arc-agi-2-semi-private-pass2, critpt/aa-v4.1.1-critpt-70-test-challenges-pass1, cursorbench-3.2/cursorbench-3.2-public-leaderboard-2026-08-14, deepswe-v1.1/deepswe-v1.1-2026-08-13, gdpval-aa-v2/aa-gdpval-v2-public-leaderboard-2026-08-15, gpqa-diamond/epoch-gpqa-diamond-1.0.6-simple-evals, hle/aa-hle-v4.1-may-2025-text-2158-pass1-gpt4o-judge, scicode/aa-v4.1.1-scicode-test-288-background-pass1, tau3-banking/aa-tau3-banking-97-tasks-5-repeats-bm25-grep-2026-08-15, terminalbench-2.1/aa-terminalbench-v2-1-89-tasks-terminus-2-e2b-3-repeats-2026-08-15",
+          "provisional normalization cohorts: autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_agent_steps, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_input_tokens, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_output_tokens"
+        ],
+        "economics_coverage": 0.0,
+        "economics_workloads_represented": 0,
+        "efficiency_coverage": 0.045,
+        "efficiency_workloads_represented": 1,
+        "entity_id": "gpt-5.6-sol-max",
+        "gates": {
+          "capability": {
+            "observed": 1.0,
+            "passes": true,
+            "required": 0.6,
+            "unit": "fraction"
+          },
+          "capability_breadth": {
+            "observed": 5.0,
+            "passes": true,
+            "required": 3.0,
+            "unit": "domains"
+          },
+          "economics": {
+            "observed": 0.0,
+            "passes": false,
+            "required": 0.4,
+            "unit": "fraction"
+          },
+          "efficiency": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "efficiency_workload": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "overall": {
+            "observed": 0.56125,
+            "passes": false,
+            "required": 0.6,
+            "unit": "fraction"
+          }
+        },
+        "headline_eligible": false,
+        "headline_overall": null,
+        "overall_coverage": 0.56125,
+        "provisional_score": 68.2381304832757,
+        "publication_scope": "governed_partial"
+      },
+      {
+        "blockers": [
+          "efficiency coverage 0.045 is below the 0.500 gate",
+          "economics coverage 0.000 is below the 0.400 gate",
+          "overall coverage 0.561 is below the 0.600 gate",
+          "efficiency workload coverage 0.045 is below the 0.500 gate",
+          "headline eligibility is false"
+        ],
+        "capability_coverage": 1.0,
+        "capability_domains_represented": 5,
+        "confidence": "low",
+        "diagnostics": [
+          "not eligible for headline Overall ranking",
+          "provisional normalization cohorts: aa-lcr/aa-lcr-100-questions-3-repeats-gpt-5.6-luna-medium-2026-08-15, aa-omniscience/aa-omniscience-6000-single-pass-gpt-5.6-luna-medium-2026-08-15, arc-agi-2/arc-prize-verified-arc-agi-2-semi-private-pass2, critpt/aa-v4.1.1-critpt-70-test-challenges-pass1, cursorbench-3.2/cursorbench-3.2-public-leaderboard-2026-08-14, deepswe-v1.1/deepswe-v1.1-2026-08-13, gdpval-aa-v2/aa-gdpval-v2-public-leaderboard-2026-08-15, gpqa-diamond/epoch-gpqa-diamond-1.0.6-simple-evals, hle/aa-hle-v4.1-may-2025-text-2158-pass1-gpt4o-judge, scicode/aa-v4.1.1-scicode-test-288-background-pass1, tau3-banking/aa-tau3-banking-97-tasks-5-repeats-bm25-grep-2026-08-15, terminalbench-2.1/aa-terminalbench-v2-1-89-tasks-terminus-2-e2b-3-repeats-2026-08-15",
+          "provisional normalization cohorts: autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_agent_steps, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_input_tokens, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_output_tokens"
+        ],
+        "economics_coverage": 0.0,
+        "economics_workloads_represented": 0,
+        "efficiency_coverage": 0.045,
+        "efficiency_workloads_represented": 1,
+        "entity_id": "kimi-k3-max",
+        "gates": {
+          "capability": {
+            "observed": 1.0,
+            "passes": true,
+            "required": 0.6,
+            "unit": "fraction"
+          },
+          "capability_breadth": {
+            "observed": 5.0,
+            "passes": true,
+            "required": 3.0,
+            "unit": "domains"
+          },
+          "economics": {
+            "observed": 0.0,
+            "passes": false,
+            "required": 0.4,
+            "unit": "fraction"
+          },
+          "efficiency": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "efficiency_workload": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "overall": {
+            "observed": 0.56125,
+            "passes": false,
+            "required": 0.6,
+            "unit": "fraction"
+          }
+        },
+        "headline_eligible": false,
+        "headline_overall": null,
+        "overall_coverage": 0.56125,
+        "provisional_score": 61.49802612989175,
+        "publication_scope": "governed_partial"
+      },
+      {
+        "blockers": [
+          "efficiency coverage 0.045 is below the 0.500 gate",
+          "economics coverage 0.000 is below the 0.400 gate",
+          "overall coverage 0.486 is below the 0.600 gate",
+          "efficiency workload coverage 0.045 is below the 0.500 gate",
+          "headline eligibility is false"
+        ],
+        "capability_coverage": 0.8625,
+        "capability_domains_represented": 5,
+        "confidence": "low",
+        "diagnostics": [
+          "not eligible for headline Overall ranking",
+          "provisional normalization cohorts: aa-lcr/aa-lcr-100-questions-3-repeats-gpt-5.6-luna-medium-2026-08-15, aa-omniscience/aa-omniscience-6000-single-pass-gpt-5.6-luna-medium-2026-08-15, critpt/aa-v4.1.1-critpt-70-test-challenges-pass1, cursorbench-3.2/cursorbench-3.2-public-leaderboard-2026-08-14, deepswe-v1.1/deepswe-v1.1-2026-08-13, gdpval-aa-v2/aa-gdpval-v2-public-leaderboard-2026-08-15, gpqa-diamond/epoch-gpqa-diamond-1.0.6-simple-evals, hle/aa-hle-v4.1-may-2025-text-2158-pass1-gpt4o-judge, scicode/aa-v4.1.1-scicode-test-288-background-pass1, tau3-banking/aa-tau3-banking-97-tasks-5-repeats-bm25-grep-2026-08-15, terminalbench-2.1/aa-terminalbench-v2-1-89-tasks-terminus-2-e2b-3-repeats-2026-08-15",
+          "provisional normalization cohorts: autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_agent_steps, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_input_tokens, autonomous_task/deepswe-v1.1-mini-swe-agent-autonomous/deepswe-v1.1-trial-passed/deepswe-v1.1/deepswe-v1.1-2026-08-13/effective_output_tokens"
+        ],
+        "economics_coverage": 0.0,
+        "economics_workloads_represented": 0,
+        "efficiency_coverage": 0.045,
+        "efficiency_workloads_represented": 1,
+        "entity_id": "glm-5.2-max",
+        "gates": {
+          "capability": {
+            "observed": 0.8625,
+            "passes": true,
+            "required": 0.6,
+            "unit": "fraction"
+          },
+          "capability_breadth": {
+            "observed": 5.0,
+            "passes": true,
+            "required": 3.0,
+            "unit": "domains"
+          },
+          "economics": {
+            "observed": 0.0,
+            "passes": false,
+            "required": 0.4,
+            "unit": "fraction"
+          },
+          "efficiency": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "efficiency_workload": {
+            "observed": 0.045,
+            "passes": false,
+            "required": 0.5,
+            "unit": "fraction"
+          },
+          "overall": {
+            "observed": 0.48562500000000003,
+            "passes": false,
+            "required": 0.6,
+            "unit": "fraction"
+          }
+        },
+        "headline_eligible": false,
+        "headline_overall": null,
+        "overall_coverage": 0.48562500000000003,
+        "provisional_score": 54.18566825659842,
+        "publication_scope": "governed_partial"
+      }
+    ],
+    "narrative": [
+      "The seven v0.5 values are provisional partial scores from complete common-core evidence.",
+      "They are not headline Overall UMI scores because the configured Efficiency and Economics gates are not met.",
+      "Access Economics is source-reported public task cost, not provider-billed task economics.",
+      "The target cohort remains the current five exact configurations; missing or fallback evidence stays abstained."
+    ],
+    "publication_scope": "governed_partial",
+    "publication_state": "provisional_public_score",
+    "report_version": "umi-public-audit-v0.1",
+    "scored_data_fingerprint": "2bb099b6e0f93bd1331a61f658d9180456bf9ee075d93ee639326a69c4d0195e",
+    "source_artifacts": {
+      "adaptation_report": "data/pilots/v0.3/processed/adaptation-report.json",
+      "blocker_report": "data/editions/v0.5/processed/blocker-report.json",
+      "capability_gap_report": "data/pilots/v0.3/processed/pilot-gap-report.json",
+      "legacy_scoring_results": "data/pilots/v0.3/processed/model-specific-partial-estimates.json",
+      "provisional_scores": "data/editions/v0.5/processed/model-scores.json"
+    },
+    "target_cohort": [
+      "claude-fable-5-max",
+      "claude-opus-5-max",
+      "gpt-5.6-sol-max",
+      "kimi-k3-max",
+      "glm-5.2-max"
+    ]
+  },
+  "publication_scope": "governed_partial",
   "publication_state": "provisional_public_score",
   "ranking": [
     {
@@ -50,11 +473,13 @@
       "access_economics_weighted": 5.25808,
       "capability": 91.938646,
       "capability_weighted": 50.566255,
+      "diagnostically_stable": true,
       "entity_id": "gpt-5.6-sol-max",
       "entity_kind": "single_model_service",
       "indistinguishable_from": [],
-      "interval_high": 68.880956,
-      "interval_low": 67.437157,
+      "interval_high": 68.881589,
+      "interval_low": 67.439425,
+      "interval_stable": true,
       "interval_status": "partial_source_interval",
       "named_release": "GPT-5.6 Sol",
       "operational_efficiency": 49.655183,
@@ -70,17 +495,19 @@
       "access_economics_weighted": 5.654984,
       "capability": 88.880187,
       "capability_weighted": 48.884103,
+      "diagnostically_stable": true,
       "entity_id": "kimi-k3-max",
       "entity_kind": "open_weight_deployment",
       "indistinguishable_from": [],
-      "interval_high": 62.680624,
-      "interval_low": 59.859108,
+      "interval_high": 62.743047,
+      "interval_low": 60.013683,
+      "interval_stable": true,
       "interval_status": "partial_source_interval",
       "named_release": "Kimi K3",
       "operational_efficiency": 27.835755,
       "operational_efficiency_weighted": 6.958939,
       "rank": 2,
-      "rank_high": 3,
+      "rank_high": 2,
       "rank_low": 2,
       "short_name": "Kimi K3",
       "umi_public": 61.498026
@@ -90,6 +517,7 @@
       "access_economics_weighted": 3.191657,
       "capability": 90.757016,
       "capability_weighted": 49.916359,
+      "diagnostically_stable": false,
       "entity_id": "claude-opus-5-max",
       "entity_kind": "single_model_service",
       "indistinguishable_from": [
@@ -97,15 +525,16 @@
         "gemini-3.6-flash-high",
         "gpt-5.4-2026-03-05-xhigh"
       ],
-      "interval_high": 58.827753,
-      "interval_low": 56.698415,
+      "interval_high": 58.804868,
+      "interval_low": 56.634397,
+      "interval_stable": false,
       "interval_status": "partial_source_interval",
       "named_release": "Claude Opus 5",
       "operational_efficiency": 19.299942,
       "operational_efficiency_weighted": 4.824985,
       "rank": 3,
       "rank_high": 6,
-      "rank_low": 2,
+      "rank_low": 3,
       "short_name": "Opus 5",
       "umi_public": 57.933001
     },
@@ -114,6 +543,7 @@
       "access_economics_weighted": 2.754437,
       "capability": 81.726677,
       "capability_weighted": 44.949673,
+      "diagnostically_stable": false,
       "entity_id": "gpt-5.4-2026-03-05-xhigh",
       "entity_kind": "single_model_service",
       "indistinguishable_from": [
@@ -121,8 +551,9 @@
         "claude-opus-5-max",
         "gemini-3.6-flash-high"
       ],
-      "interval_high": 58.669375,
-      "interval_low": 56.725613,
+      "interval_high": 58.681907,
+      "interval_low": 56.732426,
+      "interval_stable": false,
       "interval_status": "partial_source_interval",
       "named_release": "GPT-5.4",
       "operational_efficiency": 40.402789,
@@ -138,6 +569,7 @@
       "access_economics_weighted": 1.985751,
       "capability": 88.714336,
       "capability_weighted": 48.792885,
+      "diagnostically_stable": false,
       "entity_id": "claude-fable-5-max",
       "entity_kind": "fallback_composite_service",
       "indistinguishable_from": [
@@ -146,8 +578,9 @@
         "glm-5.2-max",
         "gpt-5.4-2026-03-05-xhigh"
       ],
-      "interval_high": 57.40522,
-      "interval_low": 54.830729,
+      "interval_high": 57.39548,
+      "interval_low": 54.926331,
+      "interval_stable": false,
       "interval_status": "partial_source_interval",
       "named_release": "Claude Fable 5",
       "operational_efficiency": 22.016051,
@@ -163,6 +596,7 @@
       "access_economics_weighted": 10.210031,
       "capability": 72.552192,
       "capability_weighted": 39.903705,
+      "diagnostically_stable": false,
       "entity_id": "gemini-3.6-flash-high",
       "entity_kind": "single_model_service",
       "indistinguishable_from": [
@@ -171,15 +605,16 @@
         "glm-5.2-max",
         "gpt-5.4-2026-03-05-xhigh"
       ],
-      "interval_high": 56.812051,
-      "interval_low": 53.827123,
+      "interval_high": 56.894842,
+      "interval_low": 53.84466,
+      "interval_stable": false,
       "interval_status": "partial_source_interval",
       "named_release": "Gemini 3.6 Flash",
       "operational_efficiency": 21.153692,
       "operational_efficiency_weighted": 5.288423,
       "rank": 6,
       "rank_high": 7,
-      "rank_low": 4,
+      "rank_low": 3,
       "short_name": "Gemini 3.6 Flash",
       "umi_public": 55.402159
     },
@@ -188,14 +623,16 @@
       "access_economics_weighted": 11.031021,
       "capability": 67.881562,
       "capability_weighted": 37.334859,
+      "diagnostically_stable": false,
       "entity_id": "glm-5.2-max",
       "entity_kind": "open_weight_deployment",
       "indistinguishable_from": [
         "claude-fable-5-max",
         "gemini-3.6-flash-high"
       ],
-      "interval_high": 55.809504,
-      "interval_low": 52.211801,
+      "interval_high": 55.907289,
+      "interval_low": 52.026874,
+      "interval_stable": false,
       "interval_status": "partial_source_interval",
       "named_release": "GLM-5.2",
       "operational_efficiency": 23.279154,
@@ -207,7 +644,7 @@
       "umi_public": 54.185668
     }
   ],
-  "scored_data_fingerprint": "7d1b91aab68a6d5b92dbfb97b9e5e5279abd18435aa398eda00e61ab3a378aa6",
+  "scored_data_fingerprint": "2bb099b6e0f93bd1331a61f658d9180456bf9ee075d93ee639326a69c4d0195e",
   "series": [
     {
       "component": "capability",

@@ -80,7 +80,7 @@
           "rank": 1
         },
         {
-          "diagnostic_public": 64.55024775238806,
+          "diagnostic_public": 64.55024775238805,
           "entity_id": "kimi-k3-max",
           "rank": 2
         },
@@ -143,7 +143,7 @@
           "rank": 1
         },
         {
-          "diagnostic_public": 58.44580450739543,
+          "diagnostic_public": 58.44580450739542,
           "entity_id": "kimi-k3-max",
           "rank": 2
         },
@@ -168,7 +168,7 @@
           "rank": 6
         },
         {
-          "diagnostic_public": 51.95554788218461,
+          "diagnostic_public": 51.95554788218462,
           "entity_id": "glm-5.2-max",
           "rank": 7
         }
@@ -340,7 +340,7 @@
     },
     "glm-5.2-max": {
       "high": 56.41578863101222,
-      "low": 51.95554788218461
+      "low": 51.95554788218462
     },
     "gpt-5.4-2026-03-05-xhigh": {
       "high": 61.20253139662038,
@@ -351,8 +351,8 @@
       "low": 64.95571811056112
     },
     "kimi-k3-max": {
-      "high": 64.55024775238806,
-      "low": 58.44580450739543
+      "high": 64.55024775238805,
+      "low": 58.44580450739542
     }
   },
   "status": "diagnostic"

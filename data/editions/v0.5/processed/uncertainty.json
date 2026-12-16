@@ -1,4 +1,13 @@
 {
+  "correlation_groups": [
+    "aa-scicode",
+    "deepswe-v1.1-four-run-cohort",
+    "epoch-chess-puzzles",
+    "epoch-critpt",
+    "epoch-otis-mock-aime",
+    "epoch-simple-evals-gpqa",
+    "weirdml-leaderboard"
+  ],
   "draws": 2048,
   "edition_id": "umi-public-v0.5",
   "family_ablations": [
@@ -111,17 +120,25 @@
   "limitations": [
     "Intervals use published stderr or CI half-width where the frozen extract has them.",
     "SciCode, CritPt, DeepSWE tokens/steps, and WeirdML cost stay at their point values.",
+    "Series in one correlation group share a residual when both have published intervals.",
+    "Source-organization ablation drops Capability series only and is diagnostic.",
     "This is not an attempt-level hierarchical bootstrap."
   ],
-  "method": "source_interval_monte_carlo_plus_family_ablation",
+  "method": "source_interval_monte_carlo_plus_family_and_source_ablation",
   "models": [
     {
+      "access_economics_high": 15.958286372051539,
+      "access_economics_low": 15.958286372051539,
+      "capability_high": 92.34222700351427,
+      "capability_low": 88.39591696994192,
       "entity_id": "claude-opus-5-max",
-      "interval_high": 58.82775334048127,
-      "interval_low": 56.69841549937639,
+      "interval_high": 58.80486752370133,
+      "interval_low": 56.63439700523654,
       "interval_status": "partial_source_interval",
+      "operational_efficiency_high": 19.299941589432677,
+      "operational_efficiency_low": 19.299941589432677,
       "rank_high": 6,
-      "rank_low": 2,
+      "rank_low": 3,
       "series_with_intervals": [
         "epoch-chess-puzzles",
         "deepswe-v1.1-pass1",
@@ -139,10 +156,16 @@
       "umi_public": 57.93300140039848
     },
     {
+      "access_economics_high": 9.92875283662762,
+      "access_economics_low": 9.92875283662762,
+      "capability_high": 90.73766576063639,
+      "capability_low": 86.2483055867946,
       "entity_id": "claude-fable-5-max",
-      "interval_high": 57.40521950359459,
-      "interval_low": 54.83072936456937,
+      "interval_high": 57.39547953614215,
+      "interval_low": 54.92633144052916,
       "interval_status": "partial_source_interval",
+      "operational_efficiency_high": 22.016051201866425,
+      "operational_efficiency_low": 22.016051201866425,
       "rank_high": 7,
       "rank_low": 3,
       "series_with_intervals": [
@@ -162,10 +185,16 @@
       "umi_public": 56.282648308051385
     },
     {
+      "access_economics_high": 26.29039817303044,
+      "access_economics_low": 26.29039817303044,
+      "capability_high": 93.10856979902945,
+      "capability_low": 90.48645397215009,
       "entity_id": "gpt-5.6-sol-max",
-      "interval_high": 68.88095636904693,
-      "interval_low": 67.43715720830707,
+      "interval_high": 68.88158877771494,
+      "interval_low": 67.43942507293129,
       "interval_status": "partial_source_interval",
+      "operational_efficiency_high": 49.65518301457057,
+      "operational_efficiency_low": 49.65518301457057,
       "rank_high": 1,
       "rank_low": 1,
       "series_with_intervals": [
@@ -185,11 +214,17 @@
       "umi_public": 68.2381304832757
     },
     {
+      "access_economics_high": 28.274921289222917,
+      "access_economics_low": 28.274921289222917,
+      "capability_high": 91.14386207309249,
+      "capability_low": 86.1813819609076,
       "entity_id": "kimi-k3-max",
-      "interval_high": 62.6806242337474,
-      "interval_low": 59.8591076021121,
+      "interval_high": 62.743047155729116,
+      "interval_low": 60.01368309402743,
       "interval_status": "partial_source_interval",
-      "rank_high": 3,
+      "operational_efficiency_high": 27.83575503073463,
+      "operational_efficiency_low": 27.83575503073463,
+      "rank_high": 2,
       "rank_low": 2,
       "series_with_intervals": [
         "epoch-chess-puzzles",
@@ -208,10 +243,16 @@
       "umi_public": 61.49802612989175
     },
     {
+      "access_economics_high": 55.1551031222987,
+      "access_economics_low": 55.1551031222987,
+      "capability_high": 71.01178187581063,
+      "capability_low": 63.95648139176291,
       "entity_id": "glm-5.2-max",
-      "interval_high": 55.809503678486934,
-      "interval_low": 52.21180100378666,
+      "interval_high": 55.90728925415148,
+      "interval_low": 52.026873987925235,
       "interval_status": "partial_source_interval",
+      "operational_efficiency_high": 23.279154391983564,
+      "operational_efficiency_low": 23.279154391983564,
       "rank_high": 7,
       "rank_low": 5,
       "series_with_intervals": [
@@ -231,12 +272,18 @@
       "umi_public": 54.18566825659842
     },
     {
+      "access_economics_high": 51.05015461471799,
+      "access_economics_low": 51.05015461471799,
+      "capability_high": 75.26615952835796,
+      "capability_low": 69.72037437690332,
       "entity_id": "gemini-3.6-flash-high",
-      "interval_high": 56.81205104298109,
-      "interval_low": 53.827122706486556,
+      "interval_high": 56.89484175423776,
+      "interval_low": 53.84465992093771,
       "interval_status": "partial_source_interval",
+      "operational_efficiency_high": 21.15369236278913,
+      "operational_efficiency_low": 21.15369236278913,
       "rank_high": 7,
-      "rank_low": 4,
+      "rank_low": 3,
       "series_with_intervals": [
         "epoch-chess-puzzles",
         "deepswe-v1.1-pass1",
@@ -254,10 +301,16 @@
       "umi_public": 55.40215942538946
     },
     {
+      "access_economics_high": 13.772184995705917,
+      "access_economics_low": 13.772184995705917,
+      "capability_high": 83.3214045013437,
+      "capability_low": 79.77689380890637,
       "entity_id": "gpt-5.4-2026-03-05-xhigh",
-      "interval_high": 58.66937526861001,
-      "interval_low": 56.725612621310724,
+      "interval_high": 58.68190675143985,
+      "interval_low": 56.732425870599315,
       "interval_status": "partial_source_interval",
+      "operational_efficiency_high": 40.402789106238515,
+      "operational_efficiency_low": 40.402789106238515,
       "rank_high": 6,
       "rank_low": 3,
       "series_with_intervals": [
@@ -277,5 +330,497 @@
       "umi_public": 57.80480678218027
     }
   ],
-  "seed_source": "scored_data_fingerprint"
+  "pairwise": [
+    {
+      "difference_high": 8.371701115432536,
+      "difference_low": 5.267798808354975,
+      "difference_status": "left_greater",
+      "left": "gpt-5.6-sol-max",
+      "mean_difference": 6.7539565835943085,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "kimi-k3-max"
+    },
+    {
+      "difference_high": 11.67187220525664,
+      "difference_low": 9.117831896940636,
+      "difference_status": "left_greater",
+      "left": "gpt-5.6-sol-max",
+      "mean_difference": 10.359958536441123,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "claude-opus-5-max"
+    },
+    {
+      "difference_high": 11.67414887115013,
+      "difference_low": 9.25996874999116,
+      "difference_status": "left_greater",
+      "left": "gpt-5.6-sol-max",
+      "mean_difference": 10.41881734282712,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "gpt-5.4-2026-03-05-xhigh"
+    },
+    {
+      "difference_high": 13.393571907881764,
+      "difference_low": 10.553501034953172,
+      "difference_status": "left_greater",
+      "left": "gpt-5.6-sol-max",
+      "mean_difference": 11.969564202165921,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "claude-fable-5-max"
+    },
+    {
+      "difference_high": 14.50603770770509,
+      "difference_low": 11.163544108244324,
+      "difference_status": "left_greater",
+      "left": "gpt-5.6-sol-max",
+      "mean_difference": 12.840103210416318,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "gemini-3.6-flash-high"
+    },
+    {
+      "difference_high": 16.14335386506017,
+      "difference_low": 12.081677845456092,
+      "difference_status": "left_greater",
+      "left": "gpt-5.6-sol-max",
+      "mean_difference": 14.050895854382576,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "glm-5.2-max"
+    },
+    {
+      "difference_high": 5.284364867374919,
+      "difference_low": 1.9299811461093697,
+      "difference_status": "left_greater",
+      "left": "kimi-k3-max",
+      "mean_difference": 3.6060019528468152,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "claude-opus-5-max"
+    },
+    {
+      "difference_high": 5.334862066807318,
+      "difference_low": 2.044475299173655,
+      "difference_status": "left_greater",
+      "left": "kimi-k3-max",
+      "mean_difference": 3.6648607592328117,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "gpt-5.4-2026-03-05-xhigh"
+    },
+    {
+      "difference_high": 7.047329343062522,
+      "difference_low": 3.4162630494418593,
+      "difference_status": "left_greater",
+      "left": "kimi-k3-max",
+      "mean_difference": 5.215607618571614,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "claude-fable-5-max"
+    },
+    {
+      "difference_high": 8.07631911440081,
+      "difference_low": 3.995685733069145,
+      "difference_status": "left_greater",
+      "left": "kimi-k3-max",
+      "mean_difference": 6.08614662682201,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "gemini-3.6-flash-high"
+    },
+    {
+      "difference_high": 9.655903744347746,
+      "difference_low": 5.080763467342983,
+      "difference_status": "left_greater",
+      "left": "kimi-k3-max",
+      "mean_difference": 7.296939270788267,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "glm-5.2-max"
+    },
+    {
+      "difference_high": 1.5125268913934917,
+      "difference_low": -1.393765302694817,
+      "difference_status": "indistinguishable",
+      "left": "claude-opus-5-max",
+      "mean_difference": 0.05885880638599674,
+      "p_left_greater": 0.53662109375,
+      "p_right_greater": 0.46337890625,
+      "right": "gpt-5.4-2026-03-05-xhigh"
+    },
+    {
+      "difference_high": 3.2709034599162905,
+      "difference_low": -0.06285648477253147,
+      "difference_status": "indistinguishable",
+      "left": "claude-opus-5-max",
+      "mean_difference": 1.6096056657247988,
+      "p_left_greater": 0.96923828125,
+      "p_right_greater": 0.03076171875,
+      "right": "claude-fable-5-max"
+    },
+    {
+      "difference_high": 4.2998189746598925,
+      "difference_low": 0.6014400747769955,
+      "difference_status": "left_greater",
+      "left": "claude-opus-5-max",
+      "mean_difference": 2.480144673975194,
+      "p_left_greater": 0.99365234375,
+      "p_right_greater": 0.00634765625,
+      "right": "gemini-3.6-flash-high"
+    },
+    {
+      "difference_high": 6.111817933712871,
+      "difference_low": 1.5387856413661467,
+      "difference_status": "left_greater",
+      "left": "claude-opus-5-max",
+      "mean_difference": 3.6909373179414526,
+      "p_left_greater": 0.99951171875,
+      "p_right_greater": 0.00048828125,
+      "right": "glm-5.2-max"
+    },
+    {
+      "difference_high": 3.1686195489199775,
+      "difference_low": -0.022322390361146915,
+      "difference_status": "indistinguishable",
+      "left": "gpt-5.4-2026-03-05-xhigh",
+      "mean_difference": 1.550746859338802,
+      "p_left_greater": 0.97265625,
+      "p_right_greater": 0.02734375,
+      "right": "claude-fable-5-max"
+    },
+    {
+      "difference_high": 4.200235416256213,
+      "difference_low": 0.6682612296004677,
+      "difference_status": "left_greater",
+      "left": "gpt-5.4-2026-03-05-xhigh",
+      "mean_difference": 2.4212858675891975,
+      "p_left_greater": 0.99609375,
+      "p_right_greater": 0.00390625,
+      "right": "gemini-3.6-flash-high"
+    },
+    {
+      "difference_high": 5.873734354135358,
+      "difference_low": 1.591983454188174,
+      "difference_status": "left_greater",
+      "left": "gpt-5.4-2026-03-05-xhigh",
+      "mean_difference": 3.6320785115554557,
+      "p_left_greater": 1.0,
+      "p_right_greater": 0.0,
+      "right": "glm-5.2-max"
+    },
+    {
+      "difference_high": 2.787094161431817,
+      "difference_low": -1.0611792181686397,
+      "difference_status": "indistinguishable",
+      "left": "claude-fable-5-max",
+      "mean_difference": 0.8705390082503953,
+      "p_left_greater": 0.80224609375,
+      "p_right_greater": 0.19775390625,
+      "right": "gemini-3.6-flash-high"
+    },
+    {
+      "difference_high": 4.39797659351332,
+      "difference_low": -0.21517186002488842,
+      "difference_status": "indistinguishable",
+      "left": "claude-fable-5-max",
+      "mean_difference": 2.0813316522166536,
+      "p_left_greater": 0.962890625,
+      "p_right_greater": 0.037109375,
+      "right": "glm-5.2-max"
+    },
+    {
+      "difference_high": 3.7769836944032633,
+      "difference_low": -1.2751368731737003,
+      "difference_status": "indistinguishable",
+      "left": "gemini-3.6-flash-high",
+      "mean_difference": 1.2107926439662584,
+      "p_left_greater": 0.82373046875,
+      "p_right_greater": 0.17626953125,
+      "right": "glm-5.2-max"
+    }
+  ],
+  "resampling_method_version": "umi-public-uncertainty-v0.5",
+  "seed_source": "scored_data_fingerprint",
+  "source_ablations": [
+    {
+      "dropped_organization": "artificial-analysis",
+      "dropped_series": [
+        "epoch-scicode",
+        "epoch-critpt"
+      ],
+      "emptied_domains": [],
+      "models": [
+        {
+          "diagnostic_public": 67.98833609410116,
+          "entity_id": "gpt-5.6-sol-max",
+          "rank": 1
+        },
+        {
+          "diagnostic_public": 60.19663384963101,
+          "entity_id": "kimi-k3-max",
+          "rank": 2
+        },
+        {
+          "diagnostic_public": 57.941349984887104,
+          "entity_id": "claude-opus-5-max",
+          "rank": 3
+        },
+        {
+          "diagnostic_public": 54.68355029554175,
+          "entity_id": "claude-fable-5-max",
+          "rank": 4
+        },
+        {
+          "diagnostic_public": 53.69438144464395,
+          "entity_id": "gpt-5.4-2026-03-05-xhigh",
+          "rank": 5
+        },
+        {
+          "diagnostic_public": 51.91510626867227,
+          "entity_id": "gemini-3.6-flash-high",
+          "rank": 6
+        },
+        {
+          "diagnostic_public": 50.09045247518183,
+          "entity_id": "glm-5.2-max",
+          "rank": 7
+        }
+      ],
+      "order": [
+        "gpt-5.6-sol-max",
+        "kimi-k3-max",
+        "claude-opus-5-max",
+        "claude-fable-5-max",
+        "gpt-5.4-2026-03-05-xhigh",
+        "gemini-3.6-flash-high",
+        "glm-5.2-max"
+      ],
+      "rank_changes": {
+        "claude-fable-5-max": -1,
+        "claude-opus-5-max": 0,
+        "gemini-3.6-flash-high": 0,
+        "glm-5.2-max": 0,
+        "gpt-5.4-2026-03-05-xhigh": 1,
+        "gpt-5.6-sol-max": 0,
+        "kimi-k3-max": 0
+      },
+      "remaining_capability_domains": [
+        "agentic_and_tool_mediated_work",
+        "general_reasoning_and_knowledge",
+        "mathematics_and_science",
+        "software_engineering"
+      ]
+    },
+    {
+      "dropped_organization": "datacurve",
+      "dropped_series": [
+        "deepswe-v1.1-pass1"
+      ],
+      "emptied_domains": [],
+      "models": [
+        {
+          "diagnostic_public": 68.94615785384137,
+          "entity_id": "gpt-5.6-sol-max",
+          "rank": 1
+        },
+        {
+          "diagnostic_public": 63.510441858599414,
+          "entity_id": "kimi-k3-max",
+          "rank": 2
+        },
+        {
+          "diagnostic_public": 63.20231659472053,
+          "entity_id": "gpt-5.4-2026-03-05-xhigh",
+          "rank": 3
+        },
+        {
+          "diagnostic_public": 60.3871434807913,
+          "entity_id": "gemini-3.6-flash-high",
+          "rank": 4
+        },
+        {
+          "diagnostic_public": 59.342856589170125,
+          "entity_id": "glm-5.2-max",
+          "rank": 5
+        },
+        {
+          "diagnostic_public": 58.35421068609356,
+          "entity_id": "claude-opus-5-max",
+          "rank": 6
+        },
+        {
+          "diagnostic_public": 58.26848985112071,
+          "entity_id": "claude-fable-5-max",
+          "rank": 7
+        }
+      ],
+      "order": [
+        "gpt-5.6-sol-max",
+        "kimi-k3-max",
+        "gpt-5.4-2026-03-05-xhigh",
+        "gemini-3.6-flash-high",
+        "glm-5.2-max",
+        "claude-opus-5-max",
+        "claude-fable-5-max"
+      ],
+      "rank_changes": {
+        "claude-fable-5-max": 2,
+        "claude-opus-5-max": 3,
+        "gemini-3.6-flash-high": -2,
+        "glm-5.2-max": -2,
+        "gpt-5.4-2026-03-05-xhigh": -1,
+        "gpt-5.6-sol-max": 0,
+        "kimi-k3-max": 0
+      },
+      "remaining_capability_domains": [
+        "agentic_and_tool_mediated_work",
+        "general_reasoning_and_knowledge",
+        "mathematics_and_science",
+        "software_engineering"
+      ]
+    },
+    {
+      "dropped_organization": "epoch",
+      "dropped_series": [
+        "epoch-chess-puzzles",
+        "epoch-gpqa",
+        "epoch-otis-aime"
+      ],
+      "emptied_domains": [
+        "general_reasoning_and_knowledge"
+      ],
+      "models": [
+        {
+          "diagnostic_public": 66.66841582759221,
+          "entity_id": "gpt-5.6-sol-max",
+          "rank": 1
+        },
+        {
+          "diagnostic_public": 60.63751296563101,
+          "entity_id": "kimi-k3-max",
+          "rank": 2
+        },
+        {
+          "diagnostic_public": 56.93844039189016,
+          "entity_id": "claude-opus-5-max",
+          "rank": 3
+        },
+        {
+          "diagnostic_public": 56.33549215722067,
+          "entity_id": "claude-fable-5-max",
+          "rank": 4
+        },
+        {
+          "diagnostic_public": 55.93525911673966,
+          "entity_id": "gpt-5.4-2026-03-05-xhigh",
+          "rank": 5
+        },
+        {
+          "diagnostic_public": 55.21830088429666,
+          "entity_id": "glm-5.2-max",
+          "rank": 6
+        },
+        {
+          "diagnostic_public": 51.9851585996522,
+          "entity_id": "gemini-3.6-flash-high",
+          "rank": 7
+        }
+      ],
+      "order": [
+        "gpt-5.6-sol-max",
+        "kimi-k3-max",
+        "claude-opus-5-max",
+        "claude-fable-5-max",
+        "gpt-5.4-2026-03-05-xhigh",
+        "glm-5.2-max",
+        "gemini-3.6-flash-high"
+      ],
+      "rank_changes": {
+        "claude-fable-5-max": -1,
+        "claude-opus-5-max": 0,
+        "gemini-3.6-flash-high": 1,
+        "glm-5.2-max": -1,
+        "gpt-5.4-2026-03-05-xhigh": 1,
+        "gpt-5.6-sol-max": 0,
+        "kimi-k3-max": 0
+      },
+      "remaining_capability_domains": [
+        "agentic_and_tool_mediated_work",
+        "mathematics_and_science",
+        "software_engineering"
+      ]
+    },
+    {
+      "dropped_organization": "weirdml",
+      "dropped_series": [
+        "epoch-weirdml"
+      ],
+      "emptied_domains": [
+        "agentic_and_tool_mediated_work"
+      ],
+      "models": [
+        {
+          "diagnostic_public": 66.78496364553123,
+          "entity_id": "gpt-5.6-sol-max",
+          "rank": 1
+        },
+        {
+          "diagnostic_public": 59.494675981352174,
+          "entity_id": "kimi-k3-max",
+          "rank": 2
+        },
+        {
+          "diagnostic_public": 56.263202440521695,
+          "entity_id": "claude-opus-5-max",
+          "rank": 3
+        },
+        {
+          "diagnostic_public": 54.60590305603828,
+          "entity_id": "gpt-5.4-2026-03-05-xhigh",
+          "rank": 4
+        },
+        {
+          "diagnostic_public": 54.309626448423856,
+          "entity_id": "gemini-3.6-flash-high",
+          "rank": 5
+        },
+        {
+          "diagnostic_public": 54.238358085384355,
+          "entity_id": "claude-fable-5-max",
+          "rank": 6
+        },
+        {
+          "diagnostic_public": 49.009728121466715,
+          "entity_id": "glm-5.2-max",
+          "rank": 7
+        }
+      ],
+      "order": [
+        "gpt-5.6-sol-max",
+        "kimi-k3-max",
+        "claude-opus-5-max",
+        "gpt-5.4-2026-03-05-xhigh",
+        "gemini-3.6-flash-high",
+        "claude-fable-5-max",
+        "glm-5.2-max"
+      ],
+      "rank_changes": {
+        "claude-fable-5-max": 1,
+        "claude-opus-5-max": 0,
+        "gemini-3.6-flash-high": -1,
+        "glm-5.2-max": 0,
+        "gpt-5.4-2026-03-05-xhigh": 0,
+        "gpt-5.6-sol-max": 0,
+        "kimi-k3-max": 0
+      },
+      "remaining_capability_domains": [
+        "general_reasoning_and_knowledge",
+        "mathematics_and_science",
+        "software_engineering"
+      ]
+    }
+  ]
 }

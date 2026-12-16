@@ -397,6 +397,58 @@ pairwise interval overlap. `result_fingerprint` is SHA-256 over the certificate 
 that field. The certificate does not rescore. Overlapping partial intervals are
 `indistinguishable_from`, not a claim of equal capability.
 
+The certificate also exposes `publication_scope` and `headline_eligible`. v0.5 uses
+`publication_scope: governed_partial` and `headline_eligible: false`; this is a compatibility
+and presentation boundary, not a second score.
+
+## Public publication audit
+
+`schemas/public-audit-report.schema.json` and
+`data/editions/v0.5/processed/public-audit-report.json` bind the governed partial publication
+to the current five-model Overall target cohort. The report records the complete configured
+Capability cell inventory, component and breadth gate observations, per-model coverage,
+confidence, diagnostics, and unresolved blocker IDs. It reads existing validated scoring
+artifacts and does not rescore, impute, reweight, or promote diagnostic evidence. `headline_overall`
+is null until the ordinary Overall gates pass.
+
+## v0.6 strict public-source audit
+
+`config/editions/v0.6/source-audit.yaml` is the live non-scoring evidence contract for the five
+exact pilot configurations. It binds the fixed 2026-08-19 UTC cutoff, source requirements,
+minimum redistribution scope, and whether each requirement needs an exact deployment binding or
+redistributable attempt-level residuals. `schemas/v06-source-audit.schema.json` is the
+machine-readable authority for `data/editions/v0.6/processed/public-source-audit.json`.
+
+The report verifies committed source artifacts against registry SHA-256 values and retains source
+license, rights scope, organization, URL, existing v0.5 gate observations, and blocker IDs. It is
+`strict_public_source_audit` with `publication_state: verified_abstention`: all
+`headline_overall` fields are null. Its portable dashboard visualizes gate progress, source
+admissibility, rights, and five-model coverage; it never computes a score.
+
+`schemas/rootcausebench-v3-review.schema.json` is the machine-readable contract for the separately
+frozen, Apache-2.0 RootCauseBench v3 final-trial review. It binds the four retained source files,
+the upstream commit, complete 26-route / 2,808-final-trial cohort, source-route labels, selected
+pilot rows, and success-adjusted diagnostic resource summaries. The model validators require every
+resource column to cover every retained final trial and force `diagnostic_only`,
+`headline_eligible: false`, and `headline_overall: null`. It cannot crosswalk an omitted effort to
+Max, promote router-reported cost to provider billing, or stand in for missing request/retry history.
+
+## Public uncertainty, source ablation, and rank stability
+
+`schemas/public-uncertainty.schema.json` is the contract for the 2,048-draw partial
+source-interval Monte Carlo. Each model row carries overall and component intervals, the
+Monte Carlo rank range, and which series had published intervals. Pairwise rows carry
+`p_left_greater` and a difference interval from the same draws. Family and
+source-organization ablations are included on the same payload.
+
+`schemas/public-source-ablation.schema.json` is the diagnostic Capability ablation contract.
+It lists family drops, organization drops, emptied domains, `cannot_ablate` single-origin
+components, and per-model diagnostic score ranges. It does not change `umi_public`.
+
+`schemas/public-rank-stability.schema.json` binds published ranks to interval, ablation, and
+weight-hypothesis rank ranges. `interval_stable` is a Monte Carlo fact. Overlapping partial
+intervals stay `indistinguishable_from`.
+
 ## Public candidate audit
 
 `schemas/public-candidate-audit.schema.json` is the machine-readable contract for v0.5 named
@@ -404,6 +456,14 @@ candidate certificates. An incomplete candidate serializes `status:
 insufficient_common_support`, `headline_eligible: false`, and `umi_public: null`. The audit
 lists present and missing common-core series and does not invent a score. Changing the
 Access suffix panel to admit an unsuffixed WeirdML cost is out of scope for this schema.
+
+## Public evidence freeze
+
+`schemas/public-evidence-freeze.schema.json` is the contract for the frozen expanded Public
+evidence set. It binds the Epoch zip SHA-256, `evidence_fingerprint`,
+`scored_data_fingerprint`, the seven accepted identities and their `umi_public` numbers,
+named-candidate audits, and `_max` near-miss audits. Unpublished rows keep `umi_public:
+null`. `freeze_fingerprint` is SHA-256 over the freeze JSON excluding that field.
 
 ## Public blocker report
 

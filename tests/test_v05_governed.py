@@ -11,17 +11,28 @@ from umi.edition import GOVERNED_EDITION_ID, PROVISIONAL_PUBLIC_SCORE, load_publ
 from umi.feasibility import validate_public_edition_feasibility
 from umi.identity import load_public_identities
 from umi.public import public_series_specs, score_public_edition, series_score
+from umi.public_audit import build_public_audit_report, write_public_audit_report
 from umi.public_blockers import PublicEvidenceBlocker, build_blocker_report
 from umi.public_bundle import bundle_points, load_public_scoring_bundle
 from umi.public_candidates import (
     PublicCandidateAudit,
     PublicCandidateAuditReport,
     audit_named_candidates,
+    audit_near_miss_candidates,
 )
 from umi.public_certificate import build_public_certificate, overlapping_pairs, verify_epoch_zip
+from umi.public_freeze import (
+    EXPANDED_ENTITY_IDS,
+    FROZEN_EVIDENCE_FINGERPRINT,
+    FROZEN_SCORED_DATA_FINGERPRINT,
+    FROZEN_SCORES,
+    PublicEvidenceFreeze,
+    build_evidence_freeze,
+)
 from umi.public_governance import source_concentration
 from umi.public_scale import apply_public_scale, build_public_panels_and_scales
 from umi.public_sensitivity import WEIGHT_HYPOTHESES, quantify_weight_sensitivity
+from umi.public_stability import quantify_rank_stability, quantify_source_ablation
 from umi.public_uncertainty import quantify_public_uncertainty
 from umi.public_validate import validate_public_artifacts, validate_public_scores
 
@@ -81,18 +92,14 @@ def test_public_efficiency_and_access_semantics_are_source_reported() -> None:
             assert series.success_adjusted is False
     payload = edition.model_dump(mode="json")
     access = next(
-        item
-        for item in payload["common_core"]
-        if item["series_id"] == "weirdml-cost-per-run"
+        item for item in payload["common_core"] if item["series_id"] == "weirdml-cost-per-run"
     )
     access["cost_evidence"] = "provider_billing_record"
     with pytest.raises(ValidationError, match="provider billing"):
         type(edition).model_validate(payload)
     payload = edition.model_dump(mode="json")
     tokens = next(
-        item
-        for item in payload["common_core"]
-        if item["series_id"] == "deepswe-output-tokens"
+        item for item in payload["common_core"] if item["series_id"] == "deepswe-output-tokens"
     )
     tokens["success_adjusted"] = True
     with pytest.raises(ValidationError, match="success-adjusted"):
@@ -181,6 +188,9 @@ def test_v05_validation_and_partial_intervals() -> None:
         assert item["interval_status"] == "partial_source_interval"
         assert "epoch-scicode" in item["series_without_intervals"]
     assert uncertainty["family_ablations"]
+    assert uncertainty["source_ablations"]
+    assert uncertainty["pairwise"]
+    assert uncertainty["resampling_method_version"] == "umi-public-uncertainty-v0.5"
     certificate = build_public_certificate(payload, report, uncertainty)
     assert certificate["status"] == "provisional_public_score"
     assert certificate["source_artifact_sha256"] == verify_epoch_zip()
@@ -204,6 +214,39 @@ def test_v05_validation_and_partial_intervals() -> None:
     assert "claude-opus-5-max" in cluster
     pairs = overlapping_pairs(certificate["models"])
     assert pairs
+
+
+def test_public_audit_exposes_partial_scope_and_gate_blockers(tmp_path: Path) -> None:
+    payload = score_public_edition(edition_name="v0.5")
+    report = build_public_audit_report(payload)
+    assert report["publication_scope"] == "governed_partial"
+    assert report["headline_eligible"] is False
+    assert report["headline_overall"] is None
+    assert report["target_cohort"] == [
+        "claude-fable-5-max",
+        "claude-opus-5-max",
+        "gpt-5.6-sol-max",
+        "kimi-k3-max",
+        "glm-5.2-max",
+    ]
+    assert report["gates"]["efficiency"]["observed"] == pytest.approx(0.045)
+    assert report["gates"]["efficiency"]["passes"] is False
+    assert report["gates"]["economics"]["observed"] == 0
+    assert report["evidence_counts"]["capability_ready_scored"] == 48
+    assert report["evidence_counts"]["capability_missing"] == 23
+    assert report["blocker_count"] == 12
+    assert len(report["blockers"]) == 12
+    assert (
+        report["complete_audit_fingerprint"]
+        == "2e8e9922f76590751058d009e29c52ba2bff9f0c14c9d5cda4e3f7234f91e0ff"
+    )
+    assert all(item["headline_eligible"] is False for item in report["models"])
+    assert all("provisional_score" in item for item in report["models"])
+    assert all("governed_score" not in item for item in report["models"])
+
+    written = write_public_audit_report(tmp_path, payload=payload)
+    assert json.loads((tmp_path / "public-audit-report.json").read_text()) == written
+    assert written["scored_data_fingerprint"] == payload["scored_data_fingerprint"]
 
 
 def test_named_candidates_are_diagnostic_abstentions() -> None:
@@ -252,7 +295,7 @@ def test_committed_candidate_audits_match_live() -> None:
     root = Path(__file__).resolve().parents[1] / "data" / "editions" / "v0.5" / "processed"
     stored = json.loads((root / "candidate-audits.json").read_text(encoding="utf-8"))
     assert stored == live
-    for item in live["candidates"]:
+    for item in (*live["candidates"], *audit_near_miss_candidates()):
         path = root / f"candidate-{item['candidate_id']}.json"
         assert json.loads(path.read_text(encoding="utf-8")) == item
     audit = validate_public_artifacts("v0.5")
@@ -267,9 +310,7 @@ def test_blocker_report_is_precise_and_unscored() -> None:
         "epoch-weirdml",
         "weirdml-cost-per-run",
     ]
-    assert by_id["candidate-gemini-3.1-pro-preview"]["missing_series"] == [
-        "weirdml-cost-per-run"
-    ]
+    assert by_id["candidate-gemini-3.1-pro-preview"]["missing_series"] == ["weirdml-cost-per-run"]
     for blocker_id in (
         "near-miss-gpt-5.6-terra-max",
         "near-miss-gpt-5.6-luna-max",
@@ -325,6 +366,143 @@ def test_committed_blocker_report_matches_live() -> None:
     assert stored == live
     assert (root / "edition-manifest.json").is_file()
     assert (root / "source-concentration.json").is_file()
+
+
+def test_uncertainty_is_deterministic_and_widens_with_sigma() -> None:
+    payload = score_public_edition(edition_name="v0.5")
+    first = quantify_public_uncertainty(payload, edition_name="v0.5", draws=64)
+    second = quantify_public_uncertainty(payload, edition_name="v0.5", draws=64)
+    assert first == second
+    wider = quantify_public_uncertainty(payload, edition_name="v0.5", draws=64, sigma_scale=2.0)
+    by_base = {item["entity_id"]: item for item in first["models"]}
+    by_wide = {item["entity_id"]: item for item in wider["models"]}
+    for entity_id, item in by_base.items():
+        base_width = item["interval_high"] - item["interval_low"]
+        wide_width = by_wide[entity_id]["interval_high"] - by_wide[entity_id]["interval_low"]
+        assert wide_width + 1e-12 >= base_width
+        assert item["operational_efficiency_low"] == item["operational_efficiency_high"]
+        assert item["access_economics_low"] == item["access_economics_high"]
+        assert "epoch-scicode" in item["series_without_intervals"]
+        assert "weirdml-cost-per-run" in item["series_without_intervals"]
+
+
+def test_source_ablation_is_diagnostic_and_drops_capability_orgs() -> None:
+    payload = score_public_edition(edition_name="v0.5")
+    uncertainty = quantify_public_uncertainty(payload, edition_name="v0.5", draws=32)
+    report = quantify_source_ablation(payload, uncertainty)
+    assert report["status"] == "diagnostic"
+    assert report["headline_unchanged"] is True
+    orgs = {item["dropped_organization"] for item in report["source_ablations"]}
+    assert orgs == {"artificial-analysis", "datacurve", "epoch", "weirdml"}
+    epoch = next(
+        item for item in report["source_ablations"] if item["dropped_organization"] == "epoch"
+    )
+    assert "epoch-chess-puzzles" in epoch["dropped_series"]
+    assert "epoch-gpqa" in epoch["dropped_series"]
+    assert "general_reasoning_and_knowledge" in epoch["emptied_domains"]
+    assert "mathematics_and_science" not in epoch["emptied_domains"]
+    assert "mathematics_and_science" in epoch["remaining_capability_domains"]
+    assert "software_engineering" in epoch["remaining_capability_domains"]
+    cannot = {item["component"]: item["source_organization"] for item in report["cannot_ablate"]}
+    assert cannot["operational_efficiency"] == "datacurve"
+    assert cannot["access_economics"] == "weirdml"
+    published = [
+        item["entity_id"] for item in sorted(payload["models"], key=lambda row: row["rank"])
+    ]
+    assert published[0] == "gpt-5.6-sol-max"
+    assert published[1] == "kimi-k3-max"
+    for scenario in report["family_ablations"]:
+        assert scenario["order"][0] == "gpt-5.6-sol-max"
+        assert scenario["order"][1] == "kimi-k3-max"
+        assert scenario["rank_changes"]["gpt-5.6-sol-max"] == 0
+        assert scenario["rank_changes"]["kimi-k3-max"] == 0
+
+
+def test_rank_stability_marks_sol_and_kimi() -> None:
+    payload = score_public_edition(edition_name="v0.5")
+    uncertainty = quantify_public_uncertainty(payload, edition_name="v0.5", draws=128)
+    ablation = quantify_source_ablation(payload, uncertainty)
+    stability = quantify_rank_stability(payload, uncertainty, ablation)
+    assert stability["headline_unchanged"] is True
+    assert stability["interval_stable_prefix"][:2] == ["gpt-5.6-sol-max", "kimi-k3-max"]
+    by_id = {item["entity_id"]: item for item in stability["models"]}
+    assert by_id["gpt-5.6-sol-max"]["interval_stable"] is True
+    assert by_id["kimi-k3-max"]["interval_stable"] is True
+    assert by_id["gpt-5.6-sol-max"]["published_rank"] == 1
+    assert by_id["kimi-k3-max"]["published_rank"] == 2
+    overlap = set(stability["overlap_cluster"])
+    assert "claude-opus-5-max" in overlap
+    assert "gpt-5.6-sol-max" not in overlap
+    for item in payload["models"]:
+        row = by_id[item["entity_id"]]
+        assert row["interval_rank_low"] <= item["rank"] <= row["interval_rank_high"]
+        assert row["family_ablation_rank_low"] <= row["family_ablation_rank_high"]
+        assert row["source_ablation_score_low"] <= row["source_ablation_score_high"]
+
+
+def test_expanded_evidence_freeze_binds_seven_models_and_candidates() -> None:
+    payload = score_public_edition(edition_name="v0.5")
+    report = build_evidence_freeze(payload)
+    assert report["status"] == "frozen_provisional_public_evidence"
+    assert report["scored_data_fingerprint"] == FROZEN_SCORED_DATA_FINGERPRINT
+    assert report["evidence_fingerprint"] == FROZEN_EVIDENCE_FINGERPRINT
+    assert set(report["accepted_entity_ids"]) == set(EXPANDED_ENTITY_IDS)
+    by_id = {item["entity_id"]: item for item in report["accepted_scores"]}
+    for entity_id, expected in FROZEN_SCORES.items():
+        assert by_id[entity_id]["umi_public"] == expected
+    named = {item["candidate_id"]: item for item in report["named_candidates"]}
+    assert named["grok-4.5-high"]["missing_series"] == [
+        "epoch-weirdml",
+        "weirdml-cost-per-run",
+    ]
+    assert named["gemini-3.1-pro-preview"]["missing_series"] == ["weirdml-cost-per-run"]
+    near = {item["candidate_id"]: item for item in report["near_miss_candidates"]}
+    assert set(near) == {
+        "gpt-5.6-terra-max",
+        "gpt-5.6-luna-max",
+        "claude-sonnet-5-max",
+        "claude-opus-4-8-max",
+    }
+    for item in (*named.values(), *near.values()):
+        assert item["umi_public"] is None
+        assert item["status"] == "insufficient_common_support"
+        assert item["headline_eligible"] is False
+    again = build_evidence_freeze(payload)
+    assert again["freeze_fingerprint"] == report["freeze_fingerprint"]
+    drifted = {**report, "accepted_entity_ids": [*report["accepted_entity_ids"], "grok-4.5-high"]}
+    with pytest.raises(ValidationError, match="accepted entity set"):
+        PublicEvidenceFreeze.model_validate(drifted)
+    invented = {
+        **report["named_candidates"][0],
+        "umi_public": 50.0,
+        "headline_eligible": False,
+        "status": "insufficient_common_support",
+    }
+    with pytest.raises(ValidationError, match="must not invent umi_public"):
+        PublicEvidenceFreeze.model_validate({**report, "named_candidates": [invented]})
+
+
+def test_committed_evidence_freeze_matches_live() -> None:
+    payload = score_public_edition(edition_name="v0.5")
+    live = build_evidence_freeze(payload)
+    root = Path(__file__).resolve().parents[1] / "data" / "editions" / "v0.5" / "processed"
+    stored = json.loads((root / "evidence-freeze.json").read_text(encoding="utf-8"))
+    assert stored == live
+    assert payload["scored_data_fingerprint"] == FROZEN_SCORED_DATA_FINGERPRINT
+
+
+def test_committed_uncertainty_surfaces_are_governed() -> None:
+    root = Path(__file__).resolve().parents[1] / "data" / "editions" / "v0.5" / "processed"
+    uncertainty = json.loads((root / "uncertainty.json").read_text(encoding="utf-8"))
+    ablation = json.loads((root / "source-ablation.json").read_text(encoding="utf-8"))
+    stability = json.loads((root / "rank-stability.json").read_text(encoding="utf-8"))
+    assert uncertainty["draws"] == 2048
+    assert uncertainty["seed_source"] == "scored_data_fingerprint"
+    assert uncertainty["source_ablations"]
+    assert ablation["headline_unchanged"] is True
+    assert ablation["status"] == "diagnostic"
+    assert stability["interval_stable_prefix"][:2] == ["gpt-5.6-sol-max", "kimi-k3-max"]
+    assert "claude-opus-5-max" in set(stability["overlap_cluster"])
 
 
 def test_incomplete_candidate_identity_fails_closed() -> None:

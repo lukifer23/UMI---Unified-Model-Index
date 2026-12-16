@@ -193,6 +193,8 @@
   },
   "engine_version": "umi-engine-v0.5.0",
   "formula_version": "umi-methodology-v0.5.0",
+  "headline_eligible": false,
+  "headline_overall": null,
   "models": [
     {
       "access_economics": 15.958286372051539,
@@ -215,7 +217,7 @@
           "anchor_sigma": 0.8314319288832102,
           "raw": 0.7364864864864865,
           "robust_z": 1.0528189621894568,
-          "score": 85.37880137219527,
+          "score": 85.37880137219526,
           "transformed": 1.0277862360994974
         },
         "epoch-chess-puzzles": {
@@ -303,7 +305,7 @@
       "publication_state": "provisional_public_score",
       "rank": 3,
       "rank_high": 6,
-      "rank_low": 2,
+      "rank_low": 3,
       "rank_status": "interval_overlap",
       "tie_group": [
         "claude-fable-5-max",
@@ -397,7 +399,7 @@
       "entity_id": "claude-fable-5-max",
       "entity_kind": "fallback_composite_service",
       "named_release": "Claude Fable 5",
-      "operational_efficiency": 22.01605120186643,
+      "operational_efficiency": 22.016051201866425,
       "operational_series": {
         "deepswe-agent-steps": {
           "anchor_median": -4.259642890863701,
@@ -405,7 +407,7 @@
           "anchor_sigma": 0.5546383497576878,
           "raw": 88.4288990825688,
           "robust_z": -0.4012631621155598,
-          "score": 34.411319112480776,
+          "score": 34.41131911248077,
           "transformed": -4.482198828918027
         },
         "deepswe-output-tokens": {
@@ -550,7 +552,7 @@
       "umi_public": 68.2381304832757
     },
     {
-      "access_economics": 28.27492128922292,
+      "access_economics": 28.274921289222917,
       "access_series": {
         "weirdml-cost-per-run": {
           "anchor_median": 0.42140113202334917,
@@ -558,7 +560,7 @@
           "anchor_sigma": 1.9854473389418101,
           "raw": 2.0536589833333334,
           "robust_z": -0.5746937638310985,
-          "score": 28.27492128922292,
+          "score": 28.274921289222917,
           "transformed": -0.7196230720815585
         }
       },
@@ -579,7 +581,7 @@
           "anchor_sigma": 0.89865694237335,
           "raw": 0.39,
           "robust_z": 1.044872741534024,
-          "score": 85.19591052125092,
+          "score": 85.19591052125091,
           "transformed": -0.4473122180436648
         },
         "epoch-critpt": {
@@ -657,9 +659,9 @@
       "point_order": 2,
       "publication_state": "provisional_public_score",
       "rank": 2,
-      "rank_high": 3,
+      "rank_high": 2,
       "rank_low": 2,
-      "rank_status": "interval_overlap",
+      "rank_status": "interval_unique",
       "tie_group": [
         "kimi-k3-max"
       ],
@@ -686,7 +688,7 @@
           "anchor_sigma": 0.8314319288832102,
           "raw": 0.4377777777777778,
           "robust_z": -0.48425455121965294,
-          "score": 31.410261320519695,
+          "score": 31.410261320519687,
           "transformed": -0.2501857599895315
         },
         "epoch-chess-puzzles": {
@@ -722,7 +724,7 @@
           "anchor_sigma": 1.9868436775832283,
           "raw": 0.8638888888888889,
           "robust_z": 0.5067615990594387,
-          "score": 69.38389482558885,
+          "score": 69.38389482558887,
           "transformed": 1.847972614068608
         },
         "epoch-scicode": {
@@ -731,7 +733,7 @@
           "anchor_sigma": 0.3641572505532778,
           "raw": 0.50462962962963,
           "robust_z": 0.6443215409980937,
-          "score": 74.03165249879824,
+          "score": 74.03165249879825,
           "transformed": 0.018519047767238835
         },
         "epoch-weirdml": {
@@ -749,7 +751,7 @@
       "entity_id": "glm-5.2-max",
       "entity_kind": "open_weight_deployment",
       "named_release": "GLM-5.2",
-      "operational_efficiency": 23.27915439198356,
+      "operational_efficiency": 23.279154391983564,
       "operational_series": {
         "deepswe-agent-steps": {
           "anchor_median": -4.259642890863701,
@@ -757,7 +759,7 @@
           "anchor_sigma": 0.5546383497576878,
           "raw": 129.12666666666667,
           "robust_z": -1.0838611216568688,
-          "score": 13.921318994646592,
+          "score": 13.921318994646597,
           "transformed": -4.860793834745984
         },
         "deepswe-output-tokens": {
@@ -858,7 +860,7 @@
           "anchor_sigma": 0.6237126659313944,
           "raw": 0.561,
           "robust_z": 0.7895840072128647,
-          "score": 78.51146244117349,
+          "score": 78.51146244117348,
           "transformed": 0.24522149244752528
         }
       },
@@ -892,7 +894,7 @@
       "publication_state": "provisional_public_score",
       "rank": 6,
       "rank_high": 7,
-      "rank_low": 4,
+      "rank_low": 3,
       "rank_status": "interval_overlap",
       "tie_group": [
         "claude-fable-5-max",
@@ -924,7 +926,7 @@
           "anchor_sigma": 0.8314319288832102,
           "raw": 0.5176991150442478,
           "robust_z": -0.09815942856862452,
-          "score": 46.090284907088794,
+          "score": 46.09028490708879,
           "transformed": 0.07082605256861263
         },
         "epoch-chess-puzzles": {
@@ -942,7 +944,7 @@
           "anchor_sigma": 3.2278473819983486,
           "raw": 0.23428571430000003,
           "robust_z": 0.725589693153091,
-          "score": 76.59548292744299,
+          "score": 76.595482927443,
           "transformed": -1.184267733166971
         },
         "epoch-gpqa": {
@@ -1025,9 +1027,10 @@
   ],
   "normalization_version": "umi-normalization-v0.5.0",
   "package_version": "0.5.0",
+  "publication_scope": "governed_partial",
   "publication_state": "provisional_public_score",
   "required_common_core_coverage": 1.0,
-  "scored_data_fingerprint": "7d1b91aab68a6d5b92dbfb97b9e5e5279abd18435aa398eda00e61ab3a378aa6",
+  "scored_data_fingerprint": "2bb099b6e0f93bd1331a61f658d9180456bf9ee075d93ee639326a69c4d0195e",
   "series": [
     "epoch-chess-puzzles",
     "deepswe-v1.1-pass1",

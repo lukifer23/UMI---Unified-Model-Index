@@ -8,11 +8,16 @@ from pydantic import BaseModel
 from umi.adapters.models import AdaptationResult
 from umi.config import ProjectConfig
 from umi.loading import Dataset, SourceRegistry
+from umi.public_audit import PublicationAuditReport
 from umi.public_blockers import PublicBlockerReport
 from umi.public_bundle import PublicScoringBundle
 from umi.public_candidates import PublicCandidateAuditReport
 from umi.public_certificate import PublicIndexCertificate
+from umi.public_freeze import PublicEvidenceFreeze
 from umi.public_scale import PublicAnchorPanelSet, PublicScoreScaleSet
+from umi.public_stability import PublicRankStabilityReport, PublicSourceAblationReport
+from umi.public_uncertainty import PublicUncertaintyReport
+from umi.rootcausebench_review import RootCauseBenchReview
 from umi.schemas import (
     AcceptanceManifest,
     AttemptLedger,
@@ -28,6 +33,7 @@ from umi.schemas import (
     ScoreScale,
     ScoringResult,
 )
+from umi.v06_source_audit import V06SourceAuditReport
 
 SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "dataset.schema.json": Dataset,
@@ -53,6 +59,13 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "public-scoring-bundle.schema.json": PublicScoringBundle,
     "public-anchor-panels.schema.json": PublicAnchorPanelSet,
     "public-score-scales.schema.json": PublicScoreScaleSet,
+    "public-uncertainty.schema.json": PublicUncertaintyReport,
+    "public-source-ablation.schema.json": PublicSourceAblationReport,
+    "public-rank-stability.schema.json": PublicRankStabilityReport,
+    "public-evidence-freeze.schema.json": PublicEvidenceFreeze,
+    "public-audit-report.schema.json": PublicationAuditReport,
+    "v06-source-audit.schema.json": V06SourceAuditReport,
+    "rootcausebench-v3-review.schema.json": RootCauseBenchReview,
 }
 
 

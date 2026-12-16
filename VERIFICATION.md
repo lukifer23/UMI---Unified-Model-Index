@@ -18,6 +18,8 @@ Gemini 3.1 Pro Preview are diagnostic abstentions. No invented scores. No paid r
 | `umi edition --edition v0.5 candidates` | both `insufficient_common_support` |
 | `umi edition --edition v0.5 certificate` | `provisional_public_score` |
 | Isolated wheel public score | CI: `--bundle-dir` + packaged edition YAML |
+| v0.6 source audit | strict provenance/readiness audit; no score or headline Overall |
+| Historical v0.5 governed snapshot | archived with source commit and per-file SHA-256 manifest |
 | Paid OpenRouter / live execute | not run |
 
 ## UMI Public v0.4 on main

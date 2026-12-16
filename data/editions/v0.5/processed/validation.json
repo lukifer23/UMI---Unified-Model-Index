@@ -10,7 +10,7 @@
   ],
   "edition_id": "umi-public-v0.5",
   "errors": [],
-  "scored_data_fingerprint": "7d1b91aab68a6d5b92dbfb97b9e5e5279abd18435aa398eda00e61ab3a378aa6",
+  "scored_data_fingerprint": "2bb099b6e0f93bd1331a61f658d9180456bf9ee075d93ee639326a69c4d0195e",
   "v04_reproduction": {
     "claude-fable-5-max": 56.282648308051385,
     "claude-opus-5-max": 57.93300140039848,
