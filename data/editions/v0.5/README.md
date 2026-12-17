@@ -1,5 +1,9 @@
 # UMI Public v0.5 processed index
 
+Current v0.5 artifacts are provisional partial scores, not certified headline scores.
+The superseded governed score snapshot used by the v0.6 source audit is archived with
+its source commit and SHA-256 manifest at `historical/governed-main/`.
+
 Canonical scored payload: `processed/model-scores.json`.
 Typed evidence: `processed/public-scoring-bundle.json`.
 Named panels: `processed/anchor-panels.json`.

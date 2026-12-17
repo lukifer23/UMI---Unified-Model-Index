@@ -133,8 +133,15 @@ def attach_public_sidecars(payload: dict[str, Any], processed_dir: Path) -> dict
 
 
 def build_public_dashboard(payload: dict[str, Any]) -> dict[str, Any]:
-    if payload.get("publication_state") != "published":
-        raise ValueError("public dashboard requires published umi_public scores")
+    allowed = {
+        "published",
+        "experimental_point_score",
+        "historical_experimental_point_score",
+        "provisional_public_score",
+        "certified_public_score",
+    }
+    if payload.get("publication_state") not in allowed:
+        raise ValueError("public dashboard requires a documented public publication_state")
     models = payload["models"]
     if any(item.get("umi_public") is None for item in models):
         raise ValueError("public dashboard refuses to plot a null umi_public as zero")
@@ -756,7 +763,7 @@ def render_public_dashboard_html(dashboard: dict[str, Any]) -> str:
         f"<li><code>{_escape(item)}</code></li>" for item in audit.get("blockers", ())
     )
     audit_explanation = (
-        "The seven current v0.5 values are complete common-core governed partials. "
+        "The seven current v0.5 values are complete common-core provisional partials. "
         "They are useful for the declared evidence cohort, but they are not headline "
         "Overall UMI scores."
         if publication_scope == "governed_partial"
@@ -801,7 +808,7 @@ def render_public_dashboard_html(dashboard: dict[str, Any]) -> str:
   <p class="note">The score bars answer what the governed common-core evidence produces.
   The coverage and gate charts answer whether that evidence supports an Overall claim.</p>
   {_horizontal_bars(public_bars, title="Governed partial scores")}
-  {_stacked_bars(ranking, title="Weighted contributions to governed partial score")}
+  {_stacked_bars(ranking, title="Weighted contributions to provisional partial score")}
   {_grouped_component_bars(ranking, title="Unweighted components (component scores)")}
   {_capability_heatmap(ranking, dashboard["series"], title="Capability series scores")}
   {_coverage_heatmap(audit, title="Configured hierarchy coverage") if audit else ""}
@@ -879,7 +886,7 @@ def _dashboard_limitations(has_intervals: bool, publication_scope: str) -> list[
         else "95% intervals are unpublished because this payload has no uncertainty sidecar."
     )
     scope_note = (
-        "These are governed partial scores, not headline Overall UMI; "
+        "These are provisional partial scores, not headline Overall UMI; "
         "headline_overall remains null."
         if publication_scope == "governed_partial"
         else (

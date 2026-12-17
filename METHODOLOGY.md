@@ -12,14 +12,29 @@ current policy values; code must not contradict this document. Four editions are
   Max pilot from frozen public extracts. It does not rewrite v0.3 artifacts, gates, or
   certificates. It is not the governed public index. Classification is in
   `docs/editions/v0.4/CLASSIFICATION.md`.
-- **v0.5 Governed Public** (`umi-public-v0.5`, formula `umi-methodology-v0.5.0`, normalization
-  `umi-normalization-v0.5.0`, `release_class: governed_public_index`) freezes v0.4, independently
-  validates published raw values against
-  the Epoch zip, adds source-interval uncertainty, family and source-organization ablation,
-  and rank-stability diagnostics, and scores every frozen
-  configuration that has the complete ten-series common core. The five v0.4 Max pilots must
-  reproduce their v0.4 `umi_public` numbers exactly. Named candidates that miss a required series
-  receive diagnostic certificates with `umi_public: null`; they are not added to the headline.
+- **v0.5 Public** (`umi-public-v0.5`, formula `umi-methodology-v0.5.0`, normalization
+  `umi-normalization-v0.5.0`, `release_class: provisional_public_score`) is the first candidate
+  for a governed public index. It is **not** a `certified_public_score`. The precommitted
+  six-domain Capability / three-part Operational Efficiency / three-part Access construct is
+  retained in `config/editions/v0.5/construct.yaml`. The frozen ten-series basket is an
+  `experimental_v0.4_compatible_profile` used only to reproduce v0.4 point scores and to
+  diagnose candidates. Source concentration uses evaluator/run origin with no single-source
+  exemption; Operational Efficiency (DataCurve) and Access Economics (WeirdML) each fail the
+  0.35 cap. CritPt is Artificial Analysis evaluator evidence distributed by Epoch. Effort is
+  never inferred from `_max` / `_high` / `_xhigh` suffixes. A certified headline requires the
+  full construct, identity, source cap, frozen anchors, and uncertainty. Until those gates
+  pass, v0.5 emits `provisional_public_score` and exact blockers. Named candidates that miss a
+  required series receive diagnostic certificates with `umi_public: null`.
+
+v0.5 normalization (`umi-normalization-v0.5.0`) is edition-specific and does **not** rewrite
+v0.4. Bounded accuracies use a documented-epsilon logit and reject values outside `[0, 1]`.
+Positive costs, tokens, and steps use `-log(x)` with no `+1` offset. Robust scale still uses
+`1.4826 × MAD` when MAD is positive; the IQR fallback is `IQR / 1.349` and is not multiplied
+again by `1.4826`. Conflicting duplicate source IDs fail unless a declared exclusion exists.
+The current declared exclusion is `Qwen3-235B-A22B-Thinking-2507` on WeirdML, which has two
+source row IDs with different accuracy and cost. v0.5 does not publish strict ranks: live
+scores carry `point_order` only until interval ranks are attached. Production scoring accepts
+only a `PublicScoringBundle`.
 - **v0.6 Strict Public-Source Audit** (`umi-public-v0.6`,
   `release_class: strict_public_source_audit`) fixes the public evidence boundary at 2026-08-19
   UTC for the five exact pilot configurations. It verifies source artifact checksums, rights, and
@@ -31,17 +46,17 @@ numerical canonicalization, not a change to weights or score semantics.
 
 ### Publication terminology
 
-The v0.5 `umi_public` values are published **governed partial scores**. They are complete and
-verifiable for the frozen common-core cohort, but they are not headline Overall UMI scores. The
-machine-readable publication scope is `governed_partial`; `headline_overall` remains null until
-the independent Overall eligibility gates pass. The dashboard and audit report must keep this
-distinction visible. `headline_overall` and a publishable Overall rank are reserved for the
-ordinary v0.3 scoring result when Capability, Efficiency, Economics, coverage, breadth, date,
-readiness, and confidence rules all pass.
+The v0.5 `umi_public` values are **provisional partial scores**, not certified or headline
+Overall UMI scores. The machine-readable audit scope is `governed_partial`; this describes the
+partial evidence scope and is not a certification or release-status claim. `headline_overall`
+remains null until the independent Overall eligibility gates pass. The dashboard and audit report
+must keep this distinction visible. `headline_overall` and a publishable Overall rank are reserved
+for results whose Capability, Efficiency, Economics, coverage, breadth, date, readiness, and
+confidence rules all pass.
 
 ### UMI Public v0.6 strict public-source audit
 
-v0.6 is not a formula change, a score release, or a relaxation of the v0.5 governance boundary.
+v0.6 is not a formula change, a score release, or a relaxation of the v0.5 eligibility boundary.
 It verifies the raw-artifact checksum, license, attribution, redistribution scope, and source
 readiness of each candidate source before it can enter a future score. The audit reports existing
 gates, source requirements, and explicit failures, but serializes `headline_eligible: false` and
@@ -65,8 +80,9 @@ not a living index.
 
 UMI Public is the first five-model unified score that the configured evidence can actually support.
 It is not v0.3 Overall, not provider-billed Economics, and not a six-domain score. The Python
-package remains `0.3.16` / `umi-engine-v0.3.13`; edition identity lives in
-`config/editions/v0.4/`.
+package is `0.5.0`. v0.3 formula/engine identities in `umi.version` remain
+`umi-methodology-v0.3.15` / `umi-engine-v0.3.13` so legacy fingerprints do not move.
+v0.4 edition identity lives in `config/editions/v0.4/`.
 
 ### Formula
 

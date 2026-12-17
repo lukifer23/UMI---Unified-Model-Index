@@ -1,0 +1,53 @@
+{
+  "artifacts": [
+    {
+      "path": "data/editions/v0.5/historical/governed-main/policy/edition.yaml",
+      "sha256": "3b064bc8871f74aa09595af24b699c4a20461cba7bafe753b14500a1845b0583",
+      "source_path": "config/editions/v0.5/edition.yaml"
+    },
+    {
+      "path": "data/editions/v0.5/historical/governed-main/policy/families.yaml",
+      "sha256": "6fe02bb164a763f34f7a52c06129ccbc7e7fdf4b208e54f495cbc4f8ea3e28a3",
+      "source_path": "config/editions/v0.5/families.yaml"
+    },
+    {
+      "path": "data/editions/v0.5/historical/governed-main/policy/normalization.yaml",
+      "sha256": "6f2918123012306713fd928bcacc030e7308960bbe8f8c70cd50add063f4ca45",
+      "source_path": "config/editions/v0.5/normalization.yaml"
+    },
+    {
+      "path": "data/editions/v0.5/historical/governed-main/processed/blocker-report.json",
+      "sha256": "3d9afc4a4d8ce8b9dd8d8842c3f434990299dc3239e320a29e27c6f104935fae",
+      "source_path": "data/editions/v0.5/processed/blocker-report.json"
+    },
+    {
+      "path": "data/editions/v0.5/historical/governed-main/processed/evidence-freeze.json",
+      "sha256": "f4077b6f4fa0c67de53be5d699fd8d8fe9d7feb0c0c1043884f82ffc9ba8f554",
+      "source_path": "data/editions/v0.5/processed/evidence-freeze.json"
+    },
+    {
+      "path": "data/editions/v0.5/historical/governed-main/processed/model-scores.json",
+      "sha256": "28e121604be3e64165acd0bcbe69bb979a676330b8bd326a1c4044e245d7b412",
+      "source_path": "data/editions/v0.5/processed/model-scores.json"
+    },
+    {
+      "path": "data/editions/v0.5/historical/governed-main/processed/public-audit-report.json",
+      "sha256": "98240b1d25ea7a6f5dc9df13c52a585668a9be7fb17c46436af35b48ec868134",
+      "source_path": "data/editions/v0.5/processed/public-audit-report.json"
+    },
+    {
+      "path": "data/editions/v0.5/historical/governed-main/processed/public-index-certificate.json",
+      "sha256": "5488a2b48be942e85c13c6031aca74f3d321101b55a035f29e4c798771663118",
+      "source_path": "data/editions/v0.5/processed/public-index-certificate.json"
+    },
+    {
+      "path": "data/editions/v0.5/historical/governed-main/processed/public-scoring-bundle.json",
+      "sha256": "29d191bf5e323860e4487d35e2c17b2f188bfc470fd1e8f0ddc7a95ec9ae49dc",
+      "source_path": "data/editions/v0.5/processed/public-scoring-bundle.json"
+    }
+  ],
+  "edition_id": "umi-public-v0.5",
+  "release_class": "governed_public_index",
+  "source_commit": "da54c2bdfa68a495a4d3ed3e0a111eb8ec5eebbb",
+  "status": "historical_snapshot_not_current_release"
+}

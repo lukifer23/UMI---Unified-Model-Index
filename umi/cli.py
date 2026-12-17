@@ -216,9 +216,11 @@ def build_parser() -> argparse.ArgumentParser:
     operational_preflight_parser.add_argument("--output")
     edition = subparsers.add_parser("edition")
     edition.add_argument("--edition", required=True, choices=("v0.3", "v0.4", "v0.5", "v0.6"))
+    edition.add_argument("--bundle-dir")
     edition_commands = edition.add_subparsers(dest="edition_command", required=True)
     edition_commands.add_parser("validate")
     edition_commands.add_parser("score")
+    edition_commands.add_parser("build")
     edition_dashboard = edition_commands.add_parser("dashboard")
     edition_dashboard.add_argument("--output-dir")
     edition_commands.add_parser("audit")
@@ -248,6 +250,10 @@ def build_parser() -> argparse.ArgumentParser:
     edition_score.add_argument("--format", choices=("json", "csv"), default="json")
     edition_score.add_argument("--output")
     edition_score.add_argument("--output-dir")
+    edition_build = edition_commands.choices["build"]
+    edition_build.add_argument("--format", choices=("json", "csv"), default="json")
+    edition_build.add_argument("--output")
+    edition_build.add_argument("--output-dir")
     return parser
 
 
@@ -318,7 +324,7 @@ def _adapt_source(args: argparse.Namespace) -> Any:
 
 def run(args: argparse.Namespace) -> int:
     if args.command == "edition":
-        from umi.edition import GOVERNED_PUBLIC_INDEX, load_public_edition_config
+        from umi.edition import V05_ANALYSIS_SURFACES, load_public_edition_config
         from umi.feasibility import (
             validate_legacy_edition_feasibility,
             validate_public_edition_feasibility,
@@ -382,7 +388,9 @@ def run(args: argparse.Namespace) -> int:
                 "umi-public-v0.6 is a strict public-source audit; only validate, "
                 "source-audit, rootcausebench-review, and dashboard are available"
             )
-        public_config = load_public_edition_config(edition=args.edition)
+        public_config = load_public_edition_config(
+            edition=args.edition, bundle_dir=getattr(args, "bundle_dir", None)
+        )
         edition_output_dir = Path(args.output_dir) if getattr(args, "output_dir", None) else None
         governed_only = {
             "certificate",
@@ -399,7 +407,7 @@ def run(args: argparse.Namespace) -> int:
         }
         if (
             args.edition_command in governed_only
-            and public_config.release_class != GOVERNED_PUBLIC_INDEX
+            and public_config.release_class not in V05_ANALYSIS_SURFACES
         ):
             raise SystemExit(
                 f"{public_config.edition_id} is {public_config.release_class}; "
@@ -551,15 +559,27 @@ def run(args: argparse.Namespace) -> int:
                 None,
             )
             return 0
+        bundle_dir = getattr(args, "bundle_dir", None)
         if args.edition_command == "score":
+            public_payload = score_public_edition(
+                edition_name=args.edition, bundle_dir=bundle_dir
+            )
+        elif args.edition_command == "build":
             public_payload = write_public_artifacts(
-                edition_output_dir,
+                getattr(args, "output_dir", None),
                 edition_name=args.edition,
+                bundle_dir=bundle_dir,
             )
         else:
-            public_payload = score_public_edition(edition_name=args.edition)
+            public_payload = score_public_edition(
+                edition_name=args.edition, bundle_dir=bundle_dir
+            )
         _emit(public_payload, getattr(args, "format", "json"), getattr(args, "output", None))
-        return 0 if public_payload["publication_state"] == "published" else 0
+        if public_payload.get("certified"):
+            return 0
+        if args.edition_command in {"score", "build"} and public_payload.get("certified") is False:
+            return 0
+        return 0
     if args.command == "operational":
         operational_report = operational_preflight(
             load_task_pack(args.task_pack), load_run_manifest(args.run_manifest)

@@ -1,26 +1,25 @@
 # UMI verification record
 
-## UMI Public v0.5 Governed on feat/umi-v05-governed-public
+## UMI Public v0.5 provisional on feat/umi-v05-governed-public-2
 
-Verified on 2026-08-17 from `feat/umi-v05-governed-public`. Named candidates Grok 4.5 High
-and Gemini 3.1 Pro Preview are diagnostic abstentions. No invented scores. No paid requests.
+Verified on 2026-08-17 from `feat/umi-v05-governed-public-2`. v0.5 is
+`provisional_public_score`, not certified. Named candidates Grok 4.5 High and
+Gemini 3.1 Pro Preview are diagnostic abstentions. No invented scores. No paid requests.
 
 | Check | Outcome |
 |---|---|
-| `uv run pytest --cov=umi --cov=analysis --cov-fail-under=90` | 241 passed after golden restore; one freeze assertion fails mid-suite when the v0.4 CLI score rewrite is still on disk; 91.68% coverage |
-| `uv run ruff check .` | passed |
-| `uv run mypy --strict umi analysis scripts` | passed; 76 source files |
-| `umi edition --edition v0.5 validate` | valid |
-| `umi edition --edition v0.5 audit` | valid; five-pilot reproduction exact |
-| `umi edition --edition v0.5 candidates` | both `insufficient_common_support`; `umi_public` null; headline_additions empty |
-| `umi edition --edition v0.5 freeze` | seven accepted scores; named and near-miss candidates remain `umi_public` null |
-| `umi edition --edition v0.5 blockers` | 12 documented blockers; every `umi_public` null |
-| `umi edition --edition v0.5 certificate` | published_governed_index |
-| `umi edition --edition v0.5 uncertainty` | 2048-draw partial intervals; family and source ablation; pairwise differences |
-| `umi edition --edition v0.5 ablation` | diagnostic Capability source ablation; OpEff/Access `cannot_ablate` |
-| `umi edition --edition v0.5 stability` | Sol and Kimi `diagnostically_stable`; places 3–7 overlap |
-| v0.4 five-pilot reproduction | exact |
-| v0.4 golden SHA-256 set | `tests/test_v04_legacy_freeze.py` passed |
+| `uv run pytest --cov-fail-under=90` | run at handoff; see IMPLEMENTATION_REPORT_V05.md |
+| `uv run ruff check .` | required at handoff |
+| `uv run mypy --strict umi analysis scripts` | required at handoff |
+| `python -m scripts.build_v04_public --check` | v0.4 freeze |
+| `python -m scripts.build_v05_public --check` | provisional, not certified |
+| `umi edition --edition v0.5 validate` | structurally valid |
+| `umi edition --edition v0.5 --bundle-dir data/sources/v0.3 score` | offline bundle score |
+| `umi edition --edition v0.5 candidates` | both `insufficient_common_support` |
+| `umi edition --edition v0.5 certificate` | `provisional_public_score` |
+| Isolated wheel public score | CI: `--bundle-dir` + packaged edition YAML |
+| v0.6 source audit | strict provenance/readiness audit; no score or headline Overall |
+| Historical v0.5 governed snapshot | archived with source commit and per-file SHA-256 manifest |
 | Paid OpenRouter / live execute | not run |
 
 ## UMI Public v0.4 on main

@@ -96,18 +96,6 @@
           "title": "Gates",
           "type": "object"
         },
-        "governed_score": {
-          "anyOf": [
-            {
-              "type": "number"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Governed Score"
-        },
         "headline_eligible": {
           "title": "Headline Eligible",
           "type": "boolean"
@@ -129,6 +117,18 @@
           "minimum": 0,
           "title": "Overall Coverage",
           "type": "number"
+        },
+        "provisional_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provisional Score"
         },
         "publication_scope": {
           "title": "Publication Scope",

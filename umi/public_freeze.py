@@ -19,12 +19,12 @@ from umi.public_candidates import (
 )
 from umi.public_certificate import EPOCH_SHA256, verify_epoch_zip
 
-FREEZE_VERSION = "umi-public-evidence-freeze-v0.5"
+FREEZE_VERSION = "umi-provisional-public-evidence-freeze-v0.5"
 FROZEN_SCORED_DATA_FINGERPRINT = (
-    "5624c3b417e4c0e42dd35411065f200c38ccfc6b49474f47cb671c2d43a22c6c"
+    "2bb099b6e0f93bd1331a61f658d9180456bf9ee075d93ee639326a69c4d0195e"
 )
 FROZEN_EVIDENCE_FINGERPRINT = (
-    "bc636b728785fc81183173a4b14092d2c1fcb704189275a20c8cde896a3fc687"
+    "337ef71c764a413b30cec1509260af9afa41bf943769f2beec9617db4eeadf50"
 )
 EXPANDED_ENTITY_IDS = (
     "claude-opus-5-max",
@@ -36,13 +36,13 @@ EXPANDED_ENTITY_IDS = (
     "gpt-5.4-2026-03-05-xhigh",
 )
 FROZEN_SCORES = {
-    "gpt-5.6-sol-max": 66.26583886547628,
-    "kimi-k3-max": 59.69066272741414,
-    "gpt-5.4-2026-03-05-xhigh": 55.51137725670947,
-    "claude-opus-5-max": 55.510021169743936,
-    "gemini-3.6-flash-high": 55.4399971625043,
-    "claude-fable-5-max": 54.429636426057556,
-    "glm-5.2-max": 54.202702676964044,
+    "gpt-5.6-sol-max": 68.2381304832757,
+    "kimi-k3-max": 61.49802612989175,
+    "claude-opus-5-max": 57.93300140039848,
+    "gpt-5.4-2026-03-05-xhigh": 57.80480678218027,
+    "claude-fable-5-max": 56.282648308051385,
+    "gemini-3.6-flash-high": 55.40215942538946,
+    "glm-5.2-max": 54.18566825659842,
 }
 NAMED_CANDIDATE_IDS = ("grok-4.5-high", "gemini-3.1-pro-preview")
 NEAR_MISS_IDS = (
@@ -77,26 +77,26 @@ class PublicEvidenceFreeze(ConfigModel):
 
     @model_validator(mode="after")
     def reject_drift_or_invented_scores(self) -> PublicEvidenceFreeze:
-        if self.status != "frozen_expanded_public_evidence":
-            raise ValueError("evidence freeze status must be frozen_expanded_public_evidence")
+        if self.status != "frozen_provisional_public_evidence":
+            raise ValueError("evidence freeze status must be frozen_provisional_public_evidence")
         if self.edition_id != GOVERNED_EDITION_ID:
             raise ValueError("evidence freeze belongs to umi-public-v0.5")
         if self.source_artifact_sha256 != EPOCH_SHA256:
             raise ValueError("evidence freeze zip checksum does not match the registry")
         if self.evidence_fingerprint != FROZEN_EVIDENCE_FINGERPRINT:
-            raise ValueError("expanded evidence_fingerprint drifted")
+            raise ValueError("provisional evidence_fingerprint drifted")
         if self.scored_data_fingerprint != FROZEN_SCORED_DATA_FINGERPRINT:
-            raise ValueError("expanded scored_data_fingerprint drifted")
+            raise ValueError("provisional scored_data_fingerprint drifted")
         if set(self.accepted_entity_ids) != set(EXPANDED_ENTITY_IDS):
             raise ValueError("accepted entity set is not the frozen expanded cohort")
         if self.headline_additions:
             raise ValueError("evidence freeze must not add unpublished candidates")
         by_id = {item.entity_id: item for item in self.accepted_scores}
         if set(by_id) != set(FROZEN_SCORES):
-            raise ValueError("accepted scores do not match the frozen expanded cohort")
+            raise ValueError("accepted scores do not match the frozen provisional cohort")
         for entity_id, expected in FROZEN_SCORES.items():
             if abs(by_id[entity_id].umi_public - expected) > 1e-12:
-                raise ValueError(f"{entity_id} frozen umi_public drifted")
+                raise ValueError(f"{entity_id} frozen provisional umi_public drifted")
         unpublished = (*self.named_candidates, *self.near_miss_candidates)
         seen = [item.candidate_id for item in unpublished]
         if len(seen) != len(set(seen)):
@@ -145,7 +145,7 @@ def build_evidence_freeze(
     ]
     unsigned = {
         "freeze_version": FREEZE_VERSION,
-        "status": "frozen_expanded_public_evidence",
+        "status": "frozen_provisional_public_evidence",
         "edition_id": GOVERNED_EDITION_ID,
         "source_artifact_sha256": verify_epoch_zip(),
         "evidence_fingerprint": bundle.evidence_fingerprint,
@@ -157,8 +157,11 @@ def build_evidence_freeze(
         "near_miss_candidates": list(near_miss),
         "headline_additions": list(named["headline_additions"]),
         "limitations": (
-            "This freeze binds the seven complete common-core identities and the unpublished "
-            "candidate audits. It does not invent umi_public for incomplete identities.",
+            "This provisional freeze binds seven complete common-core identities and the "
+            "unpublished candidate audits. It does not invent umi_public for incomplete "
+            "identities.",
+            "These v0.5 scores are not certified headlines and do not replace the separately "
+            "archived historical governed score snapshot.",
             "Grok 4.5 High and Gemini 3.1 Pro Preview remain diagnostic abstentions.",
             "Four _max near-misses miss WeirdML and stay unpublished.",
         ),

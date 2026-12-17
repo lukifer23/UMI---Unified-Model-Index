@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from copy import deepcopy
 from pathlib import Path
@@ -56,6 +57,23 @@ def test_v06_config_is_fixed_to_the_exact_cohort_and_cutoff() -> None:
     config = load_v06_source_audit_config()
     assert config.target_cohort == CURRENT_FIVE
     assert config.evidence_snapshot_cutoff == "2026-08-19T00:00:00Z"
+    assert config.baseline_artifacts["publication_audit"].startswith(
+        "data/editions/v0.5/historical/governed-main/"
+    )
+    assert config.baseline_artifacts["blocker_report"].startswith(
+        "data/editions/v0.5/historical/governed-main/"
+    )
+
+
+def test_historical_v05_baseline_matches_its_commit_manifest() -> None:
+    root = Path(__file__).resolve().parents[1]
+    archive = root / "data" / "editions" / "v0.5" / "historical" / "governed-main"
+    manifest = json.loads((archive / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["status"] == "historical_snapshot_not_current_release"
+    assert manifest["source_commit"] == "da54c2bdfa68a495a4d3ed3e0a111eb8ec5eebbb"
+    for artifact in manifest["artifacts"]:
+        data = (root / artifact["path"]).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == artifact["sha256"]
 
 
 def test_v06_config_rejects_cohort_or_cutoff_drift() -> None:

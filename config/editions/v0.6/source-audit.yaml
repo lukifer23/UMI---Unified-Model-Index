@@ -8,8 +8,8 @@ target_cohort:
   - kimi-k3-max
   - glm-5.2-max
 baseline_artifacts:
-  publication_audit: data/editions/v0.5/processed/public-audit-report.json
-  blocker_report: data/editions/v0.5/processed/blocker-report.json
+  publication_audit: data/editions/v0.5/historical/governed-main/processed/public-audit-report.json
+  blocker_report: data/editions/v0.5/historical/governed-main/processed/blocker-report.json
   source_registry: data/sources/registry.yaml
 source_requirements:
   - requirement_id: common-core-capability

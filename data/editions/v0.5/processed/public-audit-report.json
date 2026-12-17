@@ -114,10 +114,10 @@
           "unit": "fraction"
         }
       },
-      "governed_score": 54.429636426057556,
       "headline_eligible": false,
       "headline_overall": null,
       "overall_coverage": 0.05662500000000001,
+      "provisional_score": 56.282648308051385,
       "publication_scope": "governed_partial"
     },
     {
@@ -179,10 +179,10 @@
           "unit": "fraction"
         }
       },
-      "governed_score": 55.510021169743936,
       "headline_eligible": false,
       "headline_overall": null,
       "overall_coverage": 0.56125,
+      "provisional_score": 57.93300140039848,
       "publication_scope": "governed_partial"
     },
     {
@@ -244,10 +244,10 @@
           "unit": "fraction"
         }
       },
-      "governed_score": 66.26583886547628,
       "headline_eligible": false,
       "headline_overall": null,
       "overall_coverage": 0.56125,
+      "provisional_score": 68.2381304832757,
       "publication_scope": "governed_partial"
     },
     {
@@ -309,10 +309,10 @@
           "unit": "fraction"
         }
       },
-      "governed_score": 59.69066272741414,
       "headline_eligible": false,
       "headline_overall": null,
       "overall_coverage": 0.56125,
+      "provisional_score": 61.49802612989175,
       "publication_scope": "governed_partial"
     },
     {
@@ -374,29 +374,29 @@
           "unit": "fraction"
         }
       },
-      "governed_score": 54.202702676964044,
       "headline_eligible": false,
       "headline_overall": null,
       "overall_coverage": 0.48562500000000003,
+      "provisional_score": 54.18566825659842,
       "publication_scope": "governed_partial"
     }
   ],
   "narrative": [
-    "The seven v0.5 values are governed partial scores from complete common-core evidence.",
+    "The seven v0.5 values are provisional partial scores from complete common-core evidence.",
     "They are not headline Overall UMI scores because the configured Efficiency and Economics gates are not met.",
     "Access Economics is source-reported public task cost, not provider-billed task economics.",
     "The target cohort remains the current five exact configurations; missing or fallback evidence stays abstained."
   ],
   "publication_scope": "governed_partial",
-  "publication_state": "published",
+  "publication_state": "provisional_public_score",
   "report_version": "umi-public-audit-v0.1",
-  "scored_data_fingerprint": "5624c3b417e4c0e42dd35411065f200c38ccfc6b49474f47cb671c2d43a22c6c",
+  "scored_data_fingerprint": "2bb099b6e0f93bd1331a61f658d9180456bf9ee075d93ee639326a69c4d0195e",
   "source_artifacts": {
     "adaptation_report": "data/pilots/v0.3/processed/adaptation-report.json",
     "blocker_report": "data/editions/v0.5/processed/blocker-report.json",
     "capability_gap_report": "data/pilots/v0.3/processed/pilot-gap-report.json",
-    "governed_scores": "data/editions/v0.5/processed/model-scores.json",
-    "legacy_scoring_results": "data/pilots/v0.3/processed/model-specific-partial-estimates.json"
+    "legacy_scoring_results": "data/pilots/v0.3/processed/model-specific-partial-estimates.json",
+    "provisional_scores": "data/editions/v0.5/processed/model-scores.json"
   },
   "target_cohort": [
     "claude-fable-5-max",

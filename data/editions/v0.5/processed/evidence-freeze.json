@@ -12,46 +12,47 @@
     {
       "entity_id": "gpt-5.6-sol-max",
       "rank": 1,
-      "umi_public": 66.26583886547628
+      "umi_public": 68.2381304832757
     },
     {
       "entity_id": "kimi-k3-max",
       "rank": 2,
-      "umi_public": 59.69066272741414
-    },
-    {
-      "entity_id": "gpt-5.4-2026-03-05-xhigh",
-      "rank": 3,
-      "umi_public": 55.51137725670947
+      "umi_public": 61.49802612989175
     },
     {
       "entity_id": "claude-opus-5-max",
-      "rank": 4,
-      "umi_public": 55.510021169743936
+      "rank": 3,
+      "umi_public": 57.93300140039848
     },
     {
-      "entity_id": "gemini-3.6-flash-high",
-      "rank": 5,
-      "umi_public": 55.4399971625043
+      "entity_id": "gpt-5.4-2026-03-05-xhigh",
+      "rank": 4,
+      "umi_public": 57.80480678218027
     },
     {
       "entity_id": "claude-fable-5-max",
+      "rank": 5,
+      "umi_public": 56.282648308051385
+    },
+    {
+      "entity_id": "gemini-3.6-flash-high",
       "rank": 6,
-      "umi_public": 54.429636426057556
+      "umi_public": 55.40215942538946
     },
     {
       "entity_id": "glm-5.2-max",
       "rank": 7,
-      "umi_public": 54.202702676964044
+      "umi_public": 54.18566825659842
     }
   ],
   "edition_id": "umi-public-v0.5",
-  "evidence_fingerprint": "bc636b728785fc81183173a4b14092d2c1fcb704189275a20c8cde896a3fc687",
-  "freeze_fingerprint": "d6095c11e59d21c7a78982c8c85d152fa458bbf4e3933a7e95e85f0de76f84f6",
-  "freeze_version": "umi-public-evidence-freeze-v0.5",
+  "evidence_fingerprint": "337ef71c764a413b30cec1509260af9afa41bf943769f2beec9617db4eeadf50",
+  "freeze_fingerprint": "042d957a3924947a6579f0d6dec64c9ac1f7cec99e50bd5de1680bdb8129c2a4",
+  "freeze_version": "umi-provisional-public-evidence-freeze-v0.5",
   "headline_additions": [],
   "limitations": [
-    "This freeze binds the seven complete common-core identities and the unpublished candidate audits. It does not invent umi_public for incomplete identities.",
+    "This provisional freeze binds seven complete common-core identities and the unpublished candidate audits. It does not invent umi_public for incomplete identities.",
+    "These v0.5 scores are not certified headlines and do not replace the separately archived historical governed score snapshot.",
     "Grok 4.5 High and Gemini 3.1 Pro Preview remain diagnostic abstentions.",
     "Four _max near-misses miss WeirdML and stay unpublished."
   ],
@@ -230,7 +231,7 @@
       "umi_public": null
     }
   ],
-  "scored_data_fingerprint": "5624c3b417e4c0e42dd35411065f200c38ccfc6b49474f47cb671c2d43a22c6c",
+  "scored_data_fingerprint": "2bb099b6e0f93bd1331a61f658d9180456bf9ee075d93ee639326a69c4d0195e",
   "series": [
     "epoch-chess-puzzles",
     "deepswe-v1.1-pass1",
@@ -244,5 +245,5 @@
     "weirdml-cost-per-run"
   ],
   "source_artifact_sha256": "35a7c21ba7d535514ebcf9bbe7b8265d2e2da40ef6b1fa63fe49323c3395a18b",
-  "status": "frozen_expanded_public_evidence"
+  "status": "frozen_provisional_public_evidence"
 }

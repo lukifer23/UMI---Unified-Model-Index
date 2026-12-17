@@ -18,11 +18,21 @@ PUBLIC_EDITION_IDS = {
     GOVERNED_EDITION_ID: "umi-methodology-v0.5.0",
 }
 EXPERIMENTAL_POINT_SCORE = "historical_experimental_point_score"
+EXPERIMENTAL_POINT_SCORE_PUBLIC = "experimental_point_score"
+PROVISIONAL_PUBLIC_SCORE = "provisional_public_score"
+CERTIFIED_PUBLIC_SCORE = "certified_public_score"
 GOVERNED_PUBLIC_INDEX = "governed_public_index"
+SOURCE_CONCENTRATION_FAILED = "source_concentration_failed"
+INSUFFICIENT_COMMON_SUPPORT = "insufficient_common_support"
+IDENTITY_UNRESOLVED = "identity_unresolved"
+UNCERTAINTY_INCOMPLETE = "uncertainty_incomplete"
 EDITION_RELEASE_CLASSES = {
     PUBLIC_EDITION_ID: EXPERIMENTAL_POINT_SCORE,
-    GOVERNED_EDITION_ID: GOVERNED_PUBLIC_INDEX,
+    GOVERNED_EDITION_ID: PROVISIONAL_PUBLIC_SCORE,
 }
+V05_ANALYSIS_SURFACES = frozenset(
+    {PROVISIONAL_PUBLIC_SCORE, CERTIFIED_PUBLIC_SCORE, GOVERNED_PUBLIC_INDEX}
+)
 
 
 class ConfigModel(BaseModel):
@@ -59,11 +69,23 @@ class AccessEconomicsSubcomponent(StrEnum):
 
 class CostEvidenceKind(StrEnum):
     PROVIDER_BILLING_RECORD = "provider_billing_record"
+    BENCHMARK_OBSERVED_COST = "benchmark_observed_cost"
+    BENCHMARK_CALCULATED_COST = "benchmark_calculated_cost"
     BENCHMARK_MEASURED_AND_CALCULATED = "benchmark_measured_and_calculated"
     TOKEN_TARIFF_MODEL = "token_tariff_model"
     FIXED_TARIFF_BASKET = "fixed_tariff_basket"
     SOURCE_REPORTED = "source_reported"
+    SOURCE_REPORTED_COST = "source_reported_cost"
     UNKNOWN = "unknown"
+
+
+class SourceRole(StrEnum):
+    BENCHMARK_OWNER = "benchmark_owner"
+    EVALUATOR = "evaluator"
+    RUN_EXECUTOR = "run_executor"
+    DATA_DISTRIBUTOR = "data_distributor"
+    PRICING_AUTHORITY = "pricing_authority"
+    MODEL_DEVELOPER = "model_developer"
 
 
 class PublicOverallWeights(ConfigModel):
@@ -110,11 +132,22 @@ class PublicNormalizationConfig(ConfigModel):
     logit_eps: float = Field(gt=0, lt=0.1)
     winsor: float = Field(gt=0)
     high_effort_suffixes: tuple[str, ...] = Field(min_length=1)
+    lower_transform: str = "neglog1p"
+    iqr_scale: str = "legacy_mad_iqr"
+    reject_out_of_range: bool = False
+    duplicate_policy: str = "first_seen"
+    excluded_config_ids: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def validate_suffixes(self) -> PublicNormalizationConfig:
         if any(not item.startswith("_") for item in self.high_effort_suffixes):
             raise ValueError("high-effort suffixes must start with _")
+        if self.lower_transform not in {"neglog1p", "log"}:
+            raise ValueError("lower_transform must be neglog1p or log")
+        if self.iqr_scale not in {"legacy_mad_iqr", "iqr_over_1_349"}:
+            raise ValueError("iqr_scale must be legacy_mad_iqr or iqr_over_1_349")
+        if self.duplicate_policy not in {"first_seen", "declared"}:
+            raise ValueError("duplicate_policy must be first_seen or declared")
         return self
 
 
@@ -125,6 +158,17 @@ class PublicFamilyDefinition(ConfigModel):
     weight: float = Field(gt=0, le=1)
     correlation_group: str = Field(min_length=1)
     source_organization: str = Field(min_length=1)
+    evaluator_organization: str | None = None
+    run_executor_organization: str | None = None
+    data_distributor: str | None = None
+    benchmark_owner: str | None = None
+
+    def concentration_origin(self) -> str:
+        return (
+            self.evaluator_organization
+            or self.run_executor_organization
+            or self.source_organization
+        )
 
 
 class CommonCoreSeries(ConfigModel):
@@ -178,6 +222,7 @@ class PublicEditionConfig(ConfigModel):
     package_version: str
     policy_mode: str
     release_class: str
+    comparison_profile_id: str | None = None
     weights: PublicWeightConfig
     eligibility: PublicEligibilityConfig
     normalization: PublicNormalizationConfig
@@ -259,19 +304,60 @@ def _load_yaml(path: Path) -> dict[str, Any]:
     return raw
 
 
-def edition_config_dir(edition: str, *, root: Path | None = None) -> Path:
-    base = root or ROOT
-    if edition == "v0.3":
-        return base / "config"
-    return base / "config" / "editions" / edition
+def _config_search_roots(bundle_dir: Path | str | None = None) -> tuple[Path, ...]:
+    here = Path(__file__).resolve()
+    roots: list[Path] = []
+    if bundle_dir is not None:
+        roots.append(Path(bundle_dir))
+    roots.extend(
+        (
+            Path.cwd(),
+            here.parents[1],
+            here.parent / "packaged_config",
+        )
+    )
+    return tuple(roots)
+
+
+def edition_config_dir(
+    edition: str,
+    *,
+    root: Path | None = None,
+    bundle_dir: Path | str | None = None,
+) -> Path:
+    if root is not None:
+        base = root
+        if edition == "v0.3":
+            return base / "config"
+        return base / "config" / "editions" / edition
+    checked: list[Path] = []
+    for base in _config_search_roots(bundle_dir):
+        candidates: tuple[Path, ...]
+        if edition == "v0.3":
+            candidates = (base / "config",)
+        else:
+            candidates = (
+                base / "config" / "editions" / edition,
+                base / "editions" / edition,
+            )
+        for candidate in candidates:
+            checked.append(candidate)
+            marker = "weights.yaml" if edition == "v0.3" else "edition.yaml"
+            if (candidate / marker).is_file():
+                return candidate
+    raise FileNotFoundError(
+        f"public edition config for {edition} not found; searched "
+        + ", ".join(str(item) for item in checked)
+    )
 
 
 def load_public_edition_config(
     path: Path | None = None,
     *,
     edition: str = "v0.4",
+    bundle_dir: Path | str | None = None,
 ) -> PublicEditionConfig:
-    directory = path or edition_config_dir(edition)
+    directory = path or edition_config_dir(edition, bundle_dir=bundle_dir)
     edition_raw = _load_yaml(directory / "edition.yaml")
     weights = _load_yaml(directory / "weights.yaml")
     eligibility = _load_yaml(directory / "eligibility.yaml")

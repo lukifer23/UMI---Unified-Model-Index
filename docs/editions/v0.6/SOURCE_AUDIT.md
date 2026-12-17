@@ -5,7 +5,7 @@ v0.6 is a strict public-source audit for the five exact pilot configurations. It
 - evidence cutoff: `2026-08-19T00:00:00Z`
 - publication state: `verified_abstention`
 - headline eligible: `false`
-- source-audit fingerprint: `9c96c7be0c578294ee8e08c0aae72862d0e8ebd40d1c11cff79f06063aaa1ea7`
+- source-audit fingerprint: `18b331b5b96492e6cf19d399fd54d6dc8cb36d7d0278f6a51a7fb08abedf15d8`
 
 ## Existing headline gates
 

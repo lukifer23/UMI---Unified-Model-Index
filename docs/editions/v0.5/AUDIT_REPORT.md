@@ -1,15 +1,15 @@
 # UMI Public v0.5 publication audit
 
-This is the release-governance companion to the governed partial score artifacts. It does not rescore evidence or turn a partial result into a headline.
+This audit describes the provisional partial-score artifacts and their eligibility gates. It does not rescore evidence or turn a partial result into a headline.
 
 - edition: `umi-public-v0.5`
 - publication scope: `governed_partial`
 - headline eligible: `false`
-- scored-data fingerprint: `5624c3b417e4c0e42dd35411065f200c38ccfc6b49474f47cb671c2d43a22c6c`
+- scored-data fingerprint: `2bb099b6e0f93bd1331a61f658d9180456bf9ee075d93ee639326a69c4d0195e`
 
 ## What is publishable
 
-The v0.5 common-core values are real, deterministic, source-bound scores for exact model configurations. They are published as governed partials. No `headline_overall` value or Overall rank is published; common-core order remains diagnostic and provenance-bound.
+The v0.5 common-core values are deterministic, source-bound provisional scores for exact model configurations. They are partial, not certified. No `headline_overall` value or Overall rank is published; common-core order remains diagnostic and provenance-bound.
 
 ## Gate status
 
@@ -22,13 +22,13 @@ The v0.5 common-core values are real, deterministic, source-bound scores for exa
 
 ## Target-cohort coverage
 
-| Configuration | Governed partial | Capability | Efficiency | Economics | Confidence | Headline |
+| Configuration | Provisional partial | Capability | Efficiency | Economics | Confidence | Headline |
 |---|---:|---:|---:|---:|---|---|
-| `claude-fable-5-max` | 54.43 | 8.2% | 4.5% | 0.0% | low | withheld |
-| `claude-opus-5-max` | 55.51 | 100.0% | 4.5% | 0.0% | low | withheld |
-| `gpt-5.6-sol-max` | 66.27 | 100.0% | 4.5% | 0.0% | low | withheld |
-| `kimi-k3-max` | 59.69 | 100.0% | 4.5% | 0.0% | low | withheld |
-| `glm-5.2-max` | 54.20 | 86.2% | 4.5% | 0.0% | low | withheld |
+| `claude-fable-5-max` | 56.28 | 8.2% | 4.5% | 0.0% | low | withheld |
+| `claude-opus-5-max` | 57.93 | 100.0% | 4.5% | 0.0% | low | withheld |
+| `gpt-5.6-sol-max` | 68.24 | 100.0% | 4.5% | 0.0% | low | withheld |
+| `kimi-k3-max` | 61.50 | 100.0% | 4.5% | 0.0% | low | withheld |
+| `glm-5.2-max` | 54.19 | 86.2% | 4.5% | 0.0% | low | withheld |
 
 ## Evidence inventory
 

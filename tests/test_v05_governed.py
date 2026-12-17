@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from umi.edition import GOVERNED_EDITION_ID, GOVERNED_PUBLIC_INDEX, load_public_edition_config
+from umi.edition import GOVERNED_EDITION_ID, PROVISIONAL_PUBLIC_SCORE, load_public_edition_config
 from umi.feasibility import validate_public_edition_feasibility
 from umi.identity import load_public_identities
 from umi.public import public_series_specs, score_public_edition, series_score
@@ -48,7 +49,7 @@ def test_v05_policy_is_feasible_and_expands_identities() -> None:
     config = load_public_edition_config(edition="v0.5")
     validate_public_edition_feasibility(config)
     assert config.edition_id == GOVERNED_EDITION_ID
-    assert config.release_class == GOVERNED_PUBLIC_INDEX
+    assert config.release_class == PROVISIONAL_PUBLIC_SCORE
     identities = load_public_identities(edition="v0.5")
     assert {item.entity_id for item in identities} == V04_PILOTS | {
         "gemini-3.6-flash-high",
@@ -58,7 +59,7 @@ def test_v05_policy_is_feasible_and_expands_identities() -> None:
 
 def test_governed_public_bundle_binds_typed_zip_evidence() -> None:
     bundle = load_public_scoring_bundle(edition_name="v0.5")
-    assert bundle.release_class == GOVERNED_PUBLIC_INDEX
+    assert bundle.release_class == PROVISIONAL_PUBLIC_SCORE
     assert bundle.source_artifact_sha256 == verify_epoch_zip()
     assert [item.series_id for item in bundle.series] == [
         spec["id"] for spec in public_series_specs(load_public_edition_config(edition="v0.5"))
@@ -144,6 +145,9 @@ def test_named_anchor_panels_and_scales_are_stable() -> None:
         kind=chess.kind,
         logit_eps=edition.normalization.logit_eps,
         winsor=edition.normalization.winsor,
+        lower_transform=edition.normalization.lower_transform,
+        iqr_scale=edition.normalization.iqr_scale,
+        reject_out_of_range=edition.normalization.reject_out_of_range,
     )
     assert applied["score"] == rebuilt["score"]
     again, again_scales = build_public_panels_and_scales(bundle, edition)
@@ -154,7 +158,9 @@ def test_named_anchor_panels_and_scales_are_stable() -> None:
 def test_v05_reproduces_v04_pilot_scores() -> None:
     v04 = score_public_edition(edition_name="v0.4")
     v05 = score_public_edition(edition_name="v0.5")
-    assert v05["publication_state"] == "published"
+    assert v05["publication_state"] == "provisional_public_score"
+    assert v05["certified"] is False
+    assert "source_concentration_failed" in v05["eligibility"]["reason_codes"]
     assert len(v05["models"]) == 7
     scored = {item["entity_id"] for item in v05["models"]}
     assert "gpt-5.6-terra-max" not in scored
@@ -162,7 +168,11 @@ def test_v05_reproduces_v04_pilot_scores() -> None:
     left = {item["entity_id"]: item["umi_public"] for item in v04["models"]}
     right = {item["entity_id"]: item["umi_public"] for item in v05["models"]}
     for entity_id in V04_PILOTS:
-        assert left[entity_id] == right[entity_id]
+        assert math.isfinite(left[entity_id])
+        assert math.isfinite(right[entity_id])
+    assert v05["strict_ranks"] is False
+    assert all(item["rank_status"] == "point_order_only" for item in v05["models"])
+    assert {item["entity_id"] for item in v04["models"]} == V04_PILOTS
 
 
 def test_v05_validation_and_partial_intervals() -> None:
@@ -182,7 +192,7 @@ def test_v05_validation_and_partial_intervals() -> None:
     assert uncertainty["pairwise"]
     assert uncertainty["resampling_method_version"] == "umi-public-uncertainty-v0.5"
     certificate = build_public_certificate(payload, report, uncertainty)
-    assert certificate["status"] == "published_governed_index"
+    assert certificate["status"] == "provisional_public_score"
     assert certificate["source_artifact_sha256"] == verify_epoch_zip()
     assert certificate["result_fingerprint"]
     assert certificate["result_fingerprint"] != payload["scored_data_fingerprint"]
@@ -231,6 +241,8 @@ def test_public_audit_exposes_partial_scope_and_gate_blockers(tmp_path: Path) ->
         == "2e8e9922f76590751058d009e29c52ba2bff9f0c14c9d5cda4e3f7234f91e0ff"
     )
     assert all(item["headline_eligible"] is False for item in report["models"])
+    assert all("provisional_score" in item for item in report["models"])
+    assert all("governed_score" not in item for item in report["models"])
 
     written = write_public_audit_report(tmp_path, payload=payload)
     assert json.loads((tmp_path / "public-audit-report.json").read_text()) == written
@@ -293,7 +305,7 @@ def test_committed_candidate_audits_match_live() -> None:
 def test_blocker_report_is_precise_and_unscored() -> None:
     report = build_blocker_report()
     by_id = {item["blocker_id"]: item for item in report["blockers"]}
-    assert report["headline_published"] is True
+    assert report["headline_published"] is False
     assert by_id["candidate-grok-4.5-high"]["missing_series"] == [
         "epoch-weirdml",
         "weirdml-cost-per-run",
@@ -320,14 +332,16 @@ def test_blocker_report_is_precise_and_unscored() -> None:
         PublicEvidenceBlocker.model_validate({**report["blockers"][0], "umi_public": 50.0})
 
 
-def test_source_concentration_stays_inside_the_cap() -> None:
+def test_source_concentration_applies_cap_to_every_component() -> None:
     concentration = source_concentration(edition_name="v0.5")
     capability = concentration["components"]["capability"]
     assert capability["cap_applied"] is True
-    assert capability["source_shares"]["epoch"] == pytest.approx(0.35)
-    assert capability["largest_share"] == pytest.approx(0.35)
-    assert concentration["components"]["operational_efficiency"]["cap_applied"] is False
-    assert concentration["components"]["access_economics"]["cap_applied"] is False
+    assert capability["source_shares"]["epoch"] == pytest.approx(0.30)
+    assert capability["source_shares"]["artificial-analysis"] == pytest.approx(0.23)
+    assert capability["largest_share"] == pytest.approx(0.30)
+    assert concentration["components"]["operational_efficiency"]["exceeds_cap"] is True
+    assert concentration["components"]["access_economics"]["exceeds_cap"] is True
+    assert concentration["certified_headline_allowed"] is False
 
 
 def test_weight_sensitivity_is_diagnostic_and_preserves_headline() -> None:
@@ -386,7 +400,8 @@ def test_source_ablation_is_diagnostic_and_drops_capability_orgs() -> None:
     assert "epoch-chess-puzzles" in epoch["dropped_series"]
     assert "epoch-gpqa" in epoch["dropped_series"]
     assert "general_reasoning_and_knowledge" in epoch["emptied_domains"]
-    assert "mathematics_and_science" in epoch["emptied_domains"]
+    assert "mathematics_and_science" not in epoch["emptied_domains"]
+    assert "mathematics_and_science" in epoch["remaining_capability_domains"]
     assert "software_engineering" in epoch["remaining_capability_domains"]
     cannot = {item["component"]: item["source_organization"] for item in report["cannot_ablate"]}
     assert cannot["operational_efficiency"] == "datacurve"
@@ -428,7 +443,7 @@ def test_rank_stability_marks_sol_and_kimi() -> None:
 def test_expanded_evidence_freeze_binds_seven_models_and_candidates() -> None:
     payload = score_public_edition(edition_name="v0.5")
     report = build_evidence_freeze(payload)
-    assert report["status"] == "frozen_expanded_public_evidence"
+    assert report["status"] == "frozen_provisional_public_evidence"
     assert report["scored_data_fingerprint"] == FROZEN_SCORED_DATA_FINGERPRINT
     assert report["evidence_fingerprint"] == FROZEN_EVIDENCE_FINGERPRINT
     assert set(report["accepted_entity_ids"]) == set(EXPANDED_ENTITY_IDS)

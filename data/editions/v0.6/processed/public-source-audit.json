@@ -977,7 +977,7 @@
       "source_url": "https://github.com/edgedelta/root-cause-bench"
     }
   ],
-  "source_audit_fingerprint": "9c96c7be0c578294ee8e08c0aae72862d0e8ebd40d1c11cff79f06063aaa1ea7",
+  "source_audit_fingerprint": "18b331b5b96492e6cf19d399fd54d6dc8cb36d7d0278f6a51a7fb08abedf15d8",
   "target_cohort": [
     "claude-fable-5-max",
     "claude-opus-5-max",

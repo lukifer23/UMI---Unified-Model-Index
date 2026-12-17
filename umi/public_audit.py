@@ -39,7 +39,7 @@ class GateAssessment(ConfigModel):
 class PublicationAuditModel(ConfigModel):
     entity_id: str
     publication_scope: str
-    governed_score: float | None = None
+    provisional_score: float | None = None
     headline_overall: float | None = None
     headline_eligible: bool
     confidence: str
@@ -233,7 +233,7 @@ def build_public_audit_report(
             {
                 "entity_id": model_id,
                 "publication_scope": "governed_partial",
-                "governed_score": public.get("umi_public"),
+                "provisional_score": public.get("umi_public"),
                 "headline_overall": row.get("headline_overall"),
                 "headline_eligible": bool(row["eligible"]),
                 "confidence": str(row["confidence"]),
@@ -293,7 +293,7 @@ def build_public_audit_report(
         "headline_overall": None,
         "target_cohort": CURRENT_FIVE,
         "source_artifacts": {
-            "governed_scores": "data/editions/v0.5/processed/model-scores.json",
+            "provisional_scores": "data/editions/v0.5/processed/model-scores.json",
             "legacy_scoring_results": (
                 "data/pilots/v0.3/processed/model-specific-partial-estimates.json"
             ),
@@ -307,7 +307,8 @@ def build_public_audit_report(
         "blockers": blockers,
         "blocker_count": len(blocker_report["blockers"]),
         "narrative": (
-            "The seven v0.5 values are governed partial scores from complete common-core evidence.",
+            "The seven v0.5 values are provisional partial scores from complete common-core "
+            "evidence.",
             "They are not headline Overall UMI scores because the configured Efficiency "
             "and Economics gates are not met.",
             "Access Economics is source-reported public task cost, not provider-billed "
@@ -325,7 +326,7 @@ def render_public_audit_markdown(report: dict[str, Any]) -> str:
     lines = [
         "# UMI Public v0.5 publication audit",
         "",
-        "This is the release-governance companion to the governed partial score artifacts. "
+        "This audit describes the provisional partial-score artifacts and their eligibility gates. "
         "It does not rescore evidence or turn a partial result into a headline.",
         "",
         f"- edition: `{report['edition_id']}`",
@@ -335,8 +336,8 @@ def render_public_audit_markdown(report: dict[str, Any]) -> str:
         "",
         "## What is publishable",
         "",
-        "The v0.5 common-core values are real, deterministic, source-bound scores for exact "
-        "model configurations. They are published as governed partials. No `headline_overall` "
+        "The v0.5 common-core values are deterministic, source-bound provisional scores for exact "
+        "model configurations. They are partial, not certified. No `headline_overall` "
         "value or Overall rank is published; common-core order remains diagnostic and "
         "provenance-bound.",
         "",
@@ -361,13 +362,13 @@ def render_public_audit_markdown(report: dict[str, Any]) -> str:
             "",
             "## Target-cohort coverage",
             "",
-            "| Configuration | Governed partial | Capability | Efficiency | Economics | "
+            "| Configuration | Provisional partial | Capability | Efficiency | Economics | "
             "Confidence | Headline |",
             "|---|---:|---:|---:|---:|---|---|",
         ]
     )
     for row in report["models"]:
-        score = "—" if row["governed_score"] is None else f"{row['governed_score']:.2f}"
+        score = "—" if row["provisional_score"] is None else f"{row['provisional_score']:.2f}"
         headline = "eligible" if row["headline_eligible"] else "withheld"
         lines.append(
             f"| `{row['entity_id']}` | {score} | {row['capability_coverage']:.1%} | "

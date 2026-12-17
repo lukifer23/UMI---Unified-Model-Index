@@ -1,10 +1,9 @@
 # UMI pilot report
 
-## UMI Public v0.6 verified source audit
+## UMI Public v0.6 strict public-source audit
 
-Edition `umi-public-v0.6` locks the public-evidence boundary at **2026-08-19 UTC** for Claude
-Fable 5 Max, Claude Opus 5 Max, GPT-5.6 Sol Max, Kimi K3 Max, and GLM-5.2 Max. It is a strict
-source audit, not an Overall scoring release. Rebuild it offline with:
+Edition `umi-public-v0.6` fixes the evidence boundary at **2026-08-19 UTC** for the five exact
+pilot configurations. It is a source audit, not a score release. Rebuild offline with:
 
 ```bash
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 validate
@@ -12,24 +11,19 @@ PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 source-audit
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.6 dashboard
 ```
 
-The Epoch Benchmarking Hub archive is checksum-verified and redistributable. The public DeepSWE
-v1.1 ledger was independently reconciled at SHA-256
-`13d6f7563330110231b008ae4eb38e03de24af08acead840de296d1127144971`: the selected five
-configurations have 2,231 scored rows, while Fable cost remains observed on only 432/436 attempts.
-DeepSWE and Artificial Analysis captures remain facts-only, so neither becomes a redistributable
-attempt ledger or provider-billing record. Context reliability, language/instruction following,
-interactive latency, provider-billed Economics, and hierarchical bootstrap remain blockers. The
-[v0.6 source audit](docs/editions/v0.6/SOURCE_AUDIT.md) and
-[dashboard](data/editions/v0.6/processed/public-source-audit-dashboard.html) expose the evidence
-and gates. Every v0.6 `headline_overall` is null.
+The audit verifies evidence provenance, rights, and readiness; it publishes no UMI score or
+headline Overall. Historical governed v0.5 results are retained in a separate checksummed
+archive and used only as the audit's historical baseline. The current v0.5 release remains
+provisional.
 
-## UMI Public v0.5 Governed Partial Release
+## UMI Public v0.5 provisional
 
-**Governed expansion of the frozen v0.4 Public score.** Edition `umi-public-v0.5`, publication
-scope `governed_partial`, formula
-`umi-methodology-v0.5.0`. The five Max pilots reproduce v0.4 exactly. Two additional
-high-effort systems have the complete ten-series common core and are scored as themselves,
-not as Max. Rebuild:
+**Not a certified headline.** Edition `umi-public-v0.5`, formula `umi-methodology-v0.5.0`,
+`release_class: provisional_public_score`. The five Max pilots keep a frozen v0.4
+experimental point-score edition. v0.5 uses a new log/IQR scale, so its experimental
+profile numbers are **not** the v0.4 goldens. Two additional complete high-effort systems
+are scored as themselves, not as Max. v0.5 uses an edition-specific log/IQR scale and does not
+reproduce v0.4 point values. Rebuild:
 
 ```bash
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 validate
@@ -44,21 +38,22 @@ PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 stability
 PYTHONPATH=. uv run --no-sync umi edition --edition v0.5 bundle
 ```
 
-| Common-core order | Configuration | Effort | Governed partial | Partial 95% interval | Common-core range |
-|---:|---|---|---:|---|---|
-| 1 | GPT-5.6 Sol Max | max | 66.27 | 65.46–66.91 | 1–1 |
-| 2 | Kimi K3 Max | max | 59.69 | 58.15–60.89 | 2–2 |
-| 3 | GPT-5.4 (2026-03-05) | xhigh | 55.51 | 54.42–56.39 | 3–7 |
-| 4 | Claude Opus 5 Max | max | 55.51 | 54.21–56.39 | 3–7 |
-| 5 | Gemini 3.6 Flash | high | 55.44 | 53.86–56.86 | 3–7 |
-| 6 | Claude Fable 5 Max | max | 54.43 | 53.00–55.59 | 3–7 |
-| 7 | GLM-5.2 Max | max | 54.20 | 52.00–55.82 | 3–7 |
+| Point order | Configuration | Effort | UMI Public (v0.5 scale) |
+|---:|---|---|---:|
+| 1 | GPT-5.6 Sol Max | max | 68.24 |
+| 2 | Kimi K3 Max | max | 61.50 |
+| 3 | Claude Opus 5 Max | max | 57.93 |
+| 4 | GPT-5.4 (2026-03-05) | xhigh | 57.80 |
+| 5 | Claude Fable 5 Max | max | 56.28 |
+| 6 | Gemini 3.6 Flash | high | 55.40 |
+| 7 | GLM-5.2 Max | max | 54.19 |
 
 These values are not headline Overall UMI scores. `headline_overall` remains null because the
 current pilot fails the configured Efficiency and Economics gates. Intervals are
 `partial_source_interval`: published stderr / CI half-width on chess, GPQA,
 OTIS, DeepSWE Pass@1, and WeirdML accuracy. SciCode, CritPt, DeepSWE tokens/steps, and
-WeirdML cost stay at their point values. Sol and Kimi are interval-stable and
+WeirdML cost stay at their point values. These provisional point orders are not certified ranks.
+Sol and Kimi are interval-stable and
 diagnostically stable (they stay ranks 1 and 2 under family ablation, Capability
 source-organization ablation, and named weight hypotheses). Places 3–7 overlap.
 Family and source-organization ablation and named weight hypotheses are diagnostic; they do
@@ -98,9 +93,9 @@ The precise evidence blocker report is
 **Historical experimental point-score edition.** It proved five exact Max identities can
 share one complete common core and yield deterministic `umi_public` numbers. It does not
 prove rank stability, independent zip validation, or coverage beyond those five systems.
-v0.5 is the governed public index. Edition `umi-public-v0.4`, formula
-`umi-methodology-v0.4.0`, normalization `umi-normalization-v0.4.0`. Publication state
-`published`. Fingerprint `e266af13b966cf79cfc5086513ec35f60cf2194f896f41f4b332f60ac9788e6d`.
+v0.5 remains provisional. Edition `umi-public-v0.4`, formula
+`umi-methodology-v0.4.0`, normalization `umi-normalization-v0.4.0`. Fingerprint
+`e266af13b966cf79cfc5086513ec35f60cf2194f896f41f4b332f60ac9788e6d`.
 Authority: [METHODOLOGY.md](METHODOLOGY.md). Rebuild offline, no API keys:
 
 ```bash
