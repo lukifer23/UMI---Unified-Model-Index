@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 acquisition = [
-  "pyarrow>=21,<24",
+  "pyarrow>=21,<27",
 ]
 dev = [
   "mypy>=1.14,<2",
